@@ -164,6 +164,36 @@ test('built HTML has viewport, social meta tags, valid JSON-LD @graph, balanced 
   );
 });
 
+test('public LLM surfaces are valid: llms.txt, ai.txt, api JSON', () => {
+  for (const f of ['public/llms.txt', 'public/llms-full.txt', 'public/ai.txt']) {
+    const text = readRepoFile(f);
+    assert.ok(text.length > 100, `${f} must not be empty`);
+    assert.ok(!text.includes('<script'), `${f} must not contain markup`);
+  }
+  const apiDir = path.join(ROOT, 'public', 'api');
+  for (const f of fs.readdirSync(apiDir)) {
+    if (!f.endsWith('.json')) continue;
+    const data = JSON.parse(readRepoFile(path.join('public', 'api', f)));
+    assert.ok(data && typeof data === 'object', `${f} must parse to an object`);
+  }
+});
+
+test('React tree has no string-built script sinks', () => {
+  const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]);
+  const files = walk(path.join(ROOT, 'src')).filter((f) => /\.[jt]sx?$/.test(f));
+  assert.ok(files.length > 10, 'must scan a real component tree');
+  let inline = 0;
+  for (const f of files) {
+    const src = fs.readFileSync(f, 'utf8');
+    assert.ok(!/dangerouslySetInnerHTML/.test(src), `${f} must not use dangerouslySetInnerHTML`);
+    assert.ok(!/javascript\s*:/i.test(src), `${f} must not contain javascript: URLs`);
+    assert.ok(!/\beval\s*\(/.test(src), `${f} must not use eval`);
+    inline += (src.match(/ on(click|change|submit|input|keydown)\s*=\s*["']/g) || []).length;
+  }
+  assert.equal(inline, 0, 'no string-based inline handlers allowed (React props only)');
+});
+
 test('public/api/tools.json is valid JSON with 83-tool parity', () => {
   const raw = readRepoFile('public/api/tools.json');
   const data = JSON.parse(raw);
