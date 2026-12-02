@@ -8,6 +8,8 @@ import {
   Chip,
   Snackbar,
   Alert,
+  LinearProgress,
+  TextField,
   useTheme,
 } from '@mui/material';
 import DownloadIcon from '@mui/icons-material/Download';
@@ -18,7 +20,16 @@ import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { HeroReveal, HeroItem, GlowLine } from '../components/MotionReveal';
 import EditionBootAdvisor from '../components/EditionBootAdvisor';
 import { safeCopyText, downloadTextFile } from '../utils/clipboard';
+import {
+  createSha256,
+  digestsEqual,
+  findManifestDigest,
+  normalizeHexDigest,
+  parseChecksumManifest,
+} from '../utils/checksum';
 import { resolveTone } from '../theme';
+
+const VERIFY_SLICE_BYTES = 8 * 1024 * 1024;
 
 const mono = '"JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace';
 
@@ -28,6 +39,11 @@ export default function DownloadPage() {
   const [enableLuks2, setEnableLuks2] = useState(true);
   const [defaultPill, setDefaultPill] = useState('gold');
   const [toast, setToast] = useState(null);
+  const [verifyFile, setVerifyFile] = useState(null);
+  const [verifyExpect, setVerifyExpect] = useState('');
+  const [verifyProgress, setVerifyProgress] = useState(null);
+  const [verifyResult, setVerifyResult] = useState(null);
+  const verifyRun = React.useRef(0);
 
   const theme = useTheme();
   const isDark = theme.palette.mode === 'dark';
@@ -100,6 +116,49 @@ sha256sum live-image-amd64.hybrid.iso > zothos-3.4.0-amd64.iso.sha256`;
   const copyText = async (txt, label) => {
     await safeCopyText(txt);
     setToast(`Copied ${label} to clipboard!`);
+  };
+
+  const handleVerifyIso = async () => {
+    if (!verifyFile) {
+      setToast('Pick a downloaded ISO file first.');
+      return;
+    }
+    const runId = verifyRun.current + 1;
+    verifyRun.current = runId;
+    setVerifyProgress(0);
+    setVerifyResult(null);
+    try {
+      const state = createSha256();
+      const total = verifyFile.size;
+      for (let offset = 0; offset < total; offset += VERIFY_SLICE_BYTES) {
+        if (verifyRun.current !== runId) return;
+        const slice = verifyFile.slice(offset, offset + VERIFY_SLICE_BYTES);
+        const buf = new Uint8Array(await slice.arrayBuffer());
+        state.update(buf);
+        setVerifyProgress(total === 0 ? 100 : Math.min(100, Math.round(((offset + buf.length) / total) * 100)));
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      }
+      if (verifyRun.current !== runId) return;
+      const computed = state.digestHex();
+      const manifest = parseChecksumManifest(verifyExpect);
+      const manifestDigest =
+        manifest.size > 0 ? findManifestDigest(manifest, verifyFile.name) : null;
+      const candidate = manifestDigest || normalizeHexDigest(verifyExpect);
+      if (!candidate) {
+        setVerifyResult({ status: 'no-expect', computed });
+        setToast('Hashed ISO — paste the expected SHA-256 to compare.');
+      } else {
+        const match = digestsEqual(computed, candidate);
+        setVerifyResult({ status: match ? 'match' : 'mismatch', computed });
+        setToast(match ? 'Checksum MATCH — ISO is intact.' : 'Checksum MISMATCH — re-download the ISO.');
+      }
+    } catch {
+      if (verifyRun.current !== runId) return;
+      setVerifyResult({ status: 'error', computed: null });
+      setToast('Could not read that file for hashing.');
+    } finally {
+      if (verifyRun.current === runId) setVerifyProgress(null);
+    }
   };
 
   return (
@@ -314,6 +373,82 @@ sha256sum live-image-amd64.hybrid.iso > zothos-3.4.0-amd64.iso.sha256`;
             Copy Lite Build Cmd
           </Button>
         </Box>
+      </Paper>
+
+      {/* Offline ISO Checksum Verifier */}
+      <Paper elevation={0} sx={{ p: { xs: 2.5, md: 3.5 }, mb: 6, borderRadius: 3.5, bgcolor: cardBg, border: `1px solid ${gold}` }}>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1.5, mb: 1.5 }}>
+          <Chip
+            label="OFFLINE • STREAMED SHA-256 • NOTHING LEAVES YOUR BROWSER"
+            size="small"
+            sx={{ height: 'auto', fontFamily: mono, fontWeight: 800, fontSize: '0.68rem', color: gold, '& .MuiChip-label': { whiteSpace: 'normal', py: 0.35 } }}
+          />
+          {verifyResult && verifyResult.status !== 'error' && verifyResult.status !== 'no-expect' && (
+            <Chip
+              label={verifyResult.status === 'match' ? 'CHECKSUM MATCH' : 'CHECKSUM MISMATCH'}
+              size="small"
+              color={verifyResult.status === 'match' ? 'success' : 'error'}
+              sx={{ fontFamily: mono, fontWeight: 800 }}
+            />
+          )}
+        </Box>
+        <Typography variant="h4" sx={{ mb: 1 }}>
+          Verify Downloaded ISO — Offline SHA-256
+        </Typography>
+        <Typography variant="body2" color="text.secondary" sx={{ mb: 2.5, lineHeight: 1.65 }}>
+          Pick the ISO you flashed, paste the expected <code>.sha256</code> line (or bare hash) from the release page, then verify. The file is hashed locally in 8&nbsp;MB slices — it never uploads.
+        </Typography>
+        <Box sx={{ display: 'flex', gap: 1.2, flexWrap: 'wrap', mb: 2 }}>
+          <Button variant="outlined" component="label" sx={{ fontFamily: mono, fontWeight: 800, borderColor: gold, color: gold }}>
+            {verifyFile ? verifyFile.name : 'Choose ISO File'}
+            <input
+              type="file"
+              hidden
+              accept=".iso,.img,.qcow2,.raw,.vmdk,application/octet-stream"
+              onChange={(e) => {
+                verifyRun.current += 1;
+                setVerifyResult(null);
+                setVerifyProgress(null);
+                setVerifyFile(e.target.files && e.target.files[0] ? e.target.files[0] : null);
+              }}
+            />
+          </Button>
+          <Button
+            variant="contained"
+            disabled={!verifyFile || verifyProgress !== null}
+            onClick={handleVerifyIso}
+            sx={{ fontFamily: mono, fontWeight: 800 }}
+          >
+            {verifyProgress !== null ? `Hashing… ${verifyProgress}%` : 'Verify Checksum'}
+          </Button>
+        </Box>
+        <TextField
+          fullWidth
+          multiline
+          minRows={2}
+          value={verifyExpect}
+          onChange={(e) => setVerifyExpect(e.target.value)}
+          placeholder="Paste expected hash, e.g.  ba7816bf…  zothos-3.4.0-amd64.iso"
+          spellCheck={false}
+          sx={{ mb: 2, '& .MuiInputBase-input': { fontFamily: mono, fontSize: '0.78rem' } }}
+        />
+        {verifyProgress !== null && <LinearProgress variant="determinate" value={verifyProgress} sx={{ mb: 2 }} />}
+        {verifyResult && verifyResult.computed && (
+          <Box>
+            <Box sx={{ p: 1.5, mb: 1.5, borderRadius: 2, bgcolor: '#07080D', border: '1px solid rgba(212, 175, 55, 0.35)', fontFamily: mono, fontSize: '0.73rem', fontWeight: 600, color: '#F5E6AB', overflowWrap: 'anywhere', wordBreak: 'break-word' }}>
+              sha256:{verifyResult.computed}
+            </Box>
+            <Button
+              size="small"
+              variant="outlined"
+              startIcon={<ContentCopyIcon />}
+              onClick={() => copyText(verifyResult.computed, 'computed SHA-256 digest')}
+              sx={{ fontFamily: mono, fontWeight: 700 }}
+            >
+              Copy Computed Digest
+            </Button>
+          </Box>
+        )}
       </Paper>
 
       {/* Interactive Custom Live-Build ISO Studio */}
