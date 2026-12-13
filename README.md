@@ -1,7 +1,7 @@
 # ZothOS Website — Official Distribution Hub & Agent-Native OS Showcase
 
-> **Official web portal and machine-readable distribution hub for ZOTHOS Linux v3.4.0 & ZothOS-Lite v1.2**  
-> *Debian 13 (Trixie) + KDE Plasma 6 Wayland Sovereign AI Workstation (23+ system daemons, Sovereign Agent Bridge `:8102`, STDP Neuro-Memory `:8094`, Vaēlor L1 `:8140`, Hermes-Zoth orchestrator, 80 preloaded sovereign tools — 56 Web/WebGPU + 24 CLI across 79 public GitHub repos) paired with ZothOS-Lite v1.2 Amnesic Monotone (`#F7F7F4` / `#000000`) `toram` Live USB OS (56 curated models across 8 providers + ZothNet 3-hop Sphinx mixnet).*
+> **Official web portal and machine-readable distribution hub for ZOTHOS Linux v3.4.0 & ZothOS-Lite v1.3.0**  
+> *Debian 13 (Trixie) + KDE Plasma 6 Wayland Sovereign AI Workstation (`zothos-3.4-amd64.iso` — 87 open-access tools: 43 in-browser/WebGPU + 44 CLI/daemon/hybrid across 45 workstations, 444 prebuilt chroot CLI binaries `non_exec=0`, 146 automated hygiene/security tests with 0 Gitleaks findings, `zoth-vps v2.6`, `zoth-disk-guard`, `zoth-sandbox`, `zothnet-tor-mode`, `zoth-test-fleet`/`zoth-test-heal`, `zoth-autobot v3.3.0`, `hermes-webchat v2.3.0`) paired with ZothOS-Lite v1.3.0 Dual-Boot Sandbox & ZothNet v1.3.0 Privacy Edition (volatile RAM Ed25519/X25519 `.zoth` identity rotation, 3/5-hop Sphinx + chaff toggle, `zoth-lite-net`, 56 curated models across 8 providers).*
 
 [![Live Production Site](https://img.shields.io/badge/Live-zothos.nullai.tech-gold?style=flat-square&logo=googlechrome)](https://zothos.nullai.tech)
 [![Netlify Deploy](https://img.shields.io/badge/Deploy-Netlify%20Production-00C7B7?style=flat-square&logo=netlify)](https://app.netlify.com)
@@ -16,10 +16,10 @@
 
 ## Overview
 
-`zoth-os-website` is the official web portal, interactive telemetry dashboard, and machine-agent index for [ZOTHOS Linux](https://github.com/NullAITech/zoth-os) and [ZothOS-Lite v1.2](https://github.com/NullAITech/zothos-lite). Hosted at [https://zothos.nullai.tech](https://zothos.nullai.tech), it provides both human cybersecurity operators and autonomous AI agents with instant access to ISO downloads, verification signatures, tool documentation, and live system telemetries.
+`zoth-os-website` is the official web portal, interactive telemetry dashboard, and machine-agent index for [ZOTHOS Linux v3.4.0](https://github.com/NullAITech/zoth-os), [ZothOS-Lite v1.3.0](https://github.com/NullAITech/zothos-lite), and [ZothNet v1.3.0](https://github.com/1nc0gn30/zothnet). Hosted at [https://zothos.nullai.tech](https://zothos.nullai.tech), it provides both human cybersecurity operators and autonomous AI agents with instant access to ISO downloads (`zothos-3.4-amd64.iso`), `install.sh` SHA-256 verification and `zoth-sandbox audit-chroot`, tool documentation, and live system telemetries.
 
 ### Key Highlights
-- **Interactive Edition & Hardware Boot Advisor**: Client-side hardware fit calculator comparing **ZothOS v3.4.0 Full KDE Plasma 6 Workstation** vs **ZothOS-Lite v1.2 Amnesic `toram` Live USB** with 1-click `dd` USB flash command generator, SHA-256 + Sigstore Cosign verify snippets, and interactive CLI/Daemon `curl` probes.
+- **Interactive Edition & Hardware Boot Advisor**: Client-side hardware fit calculator comparing **ZothOS v3.4.0 Full KDE Plasma 6 Workstation** vs **ZothOS-Lite v1.3.0 Dual-Boot Sandbox & ZothNet Privacy Edition** with 1-click `dd` USB flash command generator, SHA-256 + Sigstore Cosign verify snippets, `/install.sh` verification helper, and interactive CLI/Daemon `curl` probes.
 - **Dual-Theme Mastery**: Instant switching between **Obsidian Dark (`#08080B` + 24K Gold)** and **Editorial Alabaster / Monotone Lite (`#F7F7F4` / `#0A0D14`)**, powered by `Syne`, `Space Grotesk`, and `JetBrains Mono` typography plus traveling conic border beams.
 - **Machine Discovery (AEO & AX)**: Structured `/llms.txt`, `/llms-full.txt`, Schema.org `@graph` (`OperatingSystem`, `WebApplication`, `SoftwareApplication`, `FAQPage`), and programmatic `/api/` endpoints.
 - **100% Free & Open-Access**: All tools, ISO builders, and configurations are unlocked by default with zero paywalls, supported via optional "☕ Buy Us a Coffee" (`https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X` + Solana tip `GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK`).
@@ -38,7 +38,7 @@
 +-----------------------------+ +-----------------------------+ +-----------------------------+
 |    HUMAN OPERATOR UX        | |   AI AGENT DISCOVERY (AEO)  | | 100% OPEN-ACCESS & SUPPORT  |
 |  - 24K Gold Plasma 6.3 Tour | |  - /llms.txt & llms-full.txt| |  - 100% Unlocked By Default |
-|  - ZothOS-Lite v1.2 (:8145) | |  - /api/tools.json Catalog  | |  - Chain of Thoughts DAG    |
+|  - ZothOS-Lite v1.3.0 (:8145)| |  - /api/tools.json (87)     | |  - Chain of Thoughts DAG    |
 |  - SHA-256 / Cosign Verifier| |  - /api/services.json API   | |  - Stripe Buy Us a Coffee   |
 |  - Live ISO Torrent / HTTP  | |  - Schema.org JSON-LD Graphs| |  - Solana Tip Address       |
 +-----------------------------+ +-----------------------------+ +-----------------------------+
@@ -64,7 +64,8 @@
 - **For Human Operators**:
   - **24K Gold KDE Plasma 6.3 Wayland**: Dark alchemical glassmorphism with custom shaders, icon themes, and multi-monitor `zoth-lock`.
   - **Debian 13.7 + Kali & Parrot Parity**: Complete package coverage across bleeding-edge enterprise penetration testing and digital forensics.
-  - **[ZothOS-Lite v1.2 (`1nc0gn30/zothos-lite`)](https://github.com/NullAITech/zothos-lite)**: Companion Amnesic Monotone RAM-Only Operating System featuring **AZOTH** (Embodied `U+2800` Braille AI Agent with 6 mood rigs & real-time mouth phoneme lip-sync), **[Chain of Thoughts (`zoth-cot` — `1nc0gn30/chain-of-thoughts`)](https://github.com/NullAITech/chain-of-thoughts)** cryptographic SHA-256 Merkle working memory DAG, **Kokoro 82M ONNX Neural TTS + Full-Duplex Mic STT**, **3D Perspective Tunnel Matrix**, and **Sovereign Horology Niche Clock** (`8-dot Braille BCD + Swatch .beats + GMST`).
+  - **[ZothOS-Lite v1.3.0 (`1nc0gn30/zothos-lite`)](https://github.com/NullAITech/zothos-lite)**: Companion Dual-Boot Sandbox & ZothNet Privacy Edition featuring volatile RAM Ed25519/X25519 `.zoth` identity rotation, 3/5-hop Sphinx + chaff toggle, `zoth-lite-net`, 56 curated models across 8 providers, **AZOTH** (Embodied `U+2800` Braille AI Agent with 6 mood rigs & real-time mouth phoneme lip-sync), **[Chain of Thoughts (`zoth-cot` — `1nc0gn30/chain-of-thoughts`)](https://github.com/NullAITech/chain-of-thoughts)** cryptographic SHA-256 Merkle working memory DAG, and **Kokoro 82M ONNX Neural TTS**.
+  - **ZothOS v3.4.0 Operations Suite (444 Chroot CLI Binaries, `non_exec=0`, 146 Security Tests)**: `zoth-vps v2.6`, `zoth-disk-guard`, `zoth-sandbox`, `zothnet-tor-mode`, `zoth-test-fleet`/`zoth-test-heal`, `zoth-autobot v3.3.0`, `hermes-webchat v2.3.0`, and **ZothNet v1.3.0** (multi-circuit Sphinx 1,280B mixnet + SOCKS5 onion proxy + 15 MCP tools).
 - **Chain of Thoughts (`zoth-cot`) Working Memory DAG**:
   - Standalone open-source engine ([`1nc0gn30/chain-of-thoughts`](https://github.com/NullAITech/chain-of-thoughts)) that provides persistent multi-turn `/api/chat` context, automatic semantic fact extraction (`IDENTITY`, `MEMORY`, `MISSION`, `SECRET`), and a 4-stage reasoning trace (`PERCEPTION -> RECALL -> SYNTHESIS -> VERIFICATION`) with cryptographic parent-to-child Merkle links (`N00 -> N01 -> N02...`).
 
@@ -73,7 +74,8 @@ Built to satisfy strict frontier crawler requirements with zero crawl delay:
 - [`/llms.txt`](https://zothos.nullai.tech/llms.txt): Plaintext LLM summary with key operational parameters and download links.
 - [`/llms-full.txt`](https://zothos.nullai.tech/llms-full.txt): Comprehensive multi-page corpus covering security rings, ISO specifications, and daemon ports.
 - [`/api/index.json`](https://zothos.nullai.tech/api/index.json): Programmatic metadata index for autonomous agents.
-- [`/api/tools.json`](https://zothos.nullai.tech/api/tools.json): JSON machine catalog of all 75+ preloaded security and developer CLI tools.
+- [`/install.sh`](https://zothos.nullai.tech/install.sh): Plaintext bash helper to verify `zothos-3.4-amd64.iso` SHA-256 or clone `NullAITech/zoth-os` & run `zoth-sandbox audit-chroot`.
+- [`/api/tools.json`](https://zothos.nullai.tech/api/tools.json): JSON machine catalog of all 87 open-access tools (43 in-browser/WebGPU + 44 CLI/daemon/hybrid, 45 workstations).
 - [`/api/faq.json`](https://zothos.nullai.tech/api/faq.json): Structured FAQ knowledge base for automated citation.
 - [`/api/graph.json`](https://zothos.nullai.tech/api/graph.json): Linked Data Schema.org `@graph` representation.
 
@@ -135,8 +137,9 @@ Deployed continuously via **Netlify Edge**:
 
 ## Related Repositories
 
-- [**ZothOS Linux** (`NullAITech/zoth-os`)](https://github.com/NullAITech/zoth-os): Hardened Debian 13 Bookworm Live ISO build system and rootfs overlays.
-- [**Zoth Studio v2** (`NullAITech/zoth-studio-v2`)](https://github.com/NullAITech/zoth-studio-v2): Sovereign agent orchestrator, WebGPU compute console, and 62-tool workstation matrix.
+- [**ZothOS Linux** (`NullAITech/zoth-os`)](https://github.com/NullAITech/zoth-os): Hardened Debian 13 Trixie Live ISO (`zothos-3.4-amd64.iso`) with 444 prebuilt chroot CLI binaries and 146 automated hygiene/security tests.
+- [**Zoth Studio v2** (`NullAITech/zoth-studio-v2`)](https://github.com/NullAITech/zoth-studio-v2): Sovereign agent orchestrator, WebGPU compute console, and 87-tool (45-workstation) open-access matrix.
+- [**ZothNet v1.3.0** (`1nc0gn30/zothnet`)](https://github.com/1nc0gn30/zothnet): Multi-circuit Sphinx 1,280B mixnet, loopback SOCKS5 onion proxy, and 15 MCP tools.
 - [**NullAI Platform** (`nullai.tech`)](https://nullai.tech): Sovereign alchemical AI infrastructure and autonomous agent research.
 
 ---

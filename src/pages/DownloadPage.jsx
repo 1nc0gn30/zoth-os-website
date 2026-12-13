@@ -55,7 +55,7 @@ export default function DownloadPage() {
 # ==============================================================================
 # ZOTHOS v3.4.0 CUSTOM LIVE-BUILD ISO & COSIGN MANIFEST GENERATOR
 # Profile: ${defaultPill.toUpperCase()} | Kali+Parrot: ${includeKaliFull ? 'ENABLED' : 'MINIMAL'} | LUKS2: ${enableLuks2 ? 'ON' : 'OFF'}
-# Includes: Agent Bridge (:8102), STDP Memory (:8094), Vaēlor L1 (:8140), 83 Sovereign Tools
+# Includes: 87 Open-Access Tools (45 Workstations), 444 Chroot CLI Binaries, ZothNet v1.3.0
 # ==============================================================================
 set -euo pipefail
 
@@ -80,7 +80,7 @@ ${includeOllamaModels ? '# Pre-seed Local Ollama Models (qwen2.5-coder:14b, deep
 ${enableLuks2 ? '# Enable Calamares LUKS2 Argon2id Full-Disk Encryption\nexport ZOTH_CALAMARES_LUKS2=1' : ''}
 
 sudo lb build 2>&1 | tee zothos-custom-build.log
-sha256sum live-image-amd64.hybrid.iso > zothos-3.4.0-amd64.iso.sha256`;
+sha256sum live-image-amd64.hybrid.iso > zothos-3.4-amd64.iso.sha256`;
 
   const handleCopyRecipe = async () => {
     await safeCopyText(customIsoRecipe);
@@ -99,7 +99,9 @@ sha256sum live-image-amd64.hybrid.iso > zothos-3.4.0-amd64.iso.sha256`;
         version: '3.4.0',
         isoVolume: 'ZOTHOS_3_4_SOVEREIGN',
         base: 'Debian 13 (trixie) + KDE Plasma 6 Wayland',
-        preloadedTools: '83 Sovereign Tools (56 Web/WebGPU + 27 CLI, 82 public GitHub repos)',
+        preloadedTools: '87 Open-Access Tools (43 In-Browser/WebGPU + 44 CLI/Daemon/Hybrid, 45 Workstations)',
+        chrootBinaries: '444 prebuilt executable CLI binaries (non_exec=0)',
+        hygieneTests: '146 automated hygiene/security tests (Gitleaks 0 leaks)',
         coreDaemons: ['sovereign-agent-bridge (:8102)', 'neuro-memory-daemon (:8094)', 'vaelor-l1-dag (:8140)', 'zoth-vault (:8787)'],
         defaultRealityPill: defaultPill,
         includeKaliParrotFull: includeKaliFull,
@@ -187,12 +189,12 @@ sha256sum live-image-amd64.hybrid.iso > zothos-3.4.0-amd64.iso.sha256`;
         </HeroItem>
         <HeroItem>
           <Typography variant="h2" sx={{ mb: 1.5 }}>
-            Download <span className="text-gradient-gold">ZothOS v3.4.0 &amp; ZothOS-Lite v1.2</span>
+            Download <span className="text-gradient-gold">ZothOS v3.4.0 &amp; ZothOS-Lite v1.3.0</span>
           </Typography>
         </HeroItem>
         <HeroItem>
           <Typography color="text.secondary" sx={{ maxWidth: '66ch', mb: 5 }}>
-            100% Free &amp; Open-Access: Flash the signed ZothOS v3.4.0 KDE Plasma 6 Wayland Workstation ISO, boot ZothOS-Lite v1.2 Amnesic <code>toram</code> Live USB, or synthesize a custom Debian 13 <code>live-build</code> script below.
+            100% Free &amp; Open-Access: Flash the signed ZothOS v3.4.0 (<code>zothos-3.4-amd64.iso</code>) KDE Plasma 6 Wayland Workstation ISO, verify via <code>https://zothos.nullai.tech/install.sh</code>, boot ZothOS-Lite v1.3.0 Dual-Boot Privacy Live USB, or synthesize a custom Debian 13 <code>live-build</code> script below.
           </Typography>
         </HeroItem>
       </HeroReveal>
@@ -206,7 +208,7 @@ sha256sum live-image-amd64.hybrid.iso > zothos-3.4.0-amd64.iso.sha256`;
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1, mb: 2 }}>
             <UsbIcon sx={{ color: gold, fontSize: 32, flexShrink: 0 }} />
             <Chip
-              label="WORKSTATION ISO • 83 TOOLS + 23+ DAEMONS"
+              label="WORKSTATION ISO • 87 TOOLS • 444 CHROOT BINARIES"
               size="small"
               sx={{
                 height: 'auto',
@@ -219,13 +221,13 @@ sha256sum live-image-amd64.hybrid.iso > zothos-3.4.0-amd64.iso.sha256`;
             />
           </Box>
           <Typography variant="h4" sx={{ mb: 1, fontFamily: mono, fontWeight: 800, letterSpacing: 0, overflowWrap: 'anywhere' }}>
-            zothos-3.4.0-amd64.iso
+            zothos-3.4-amd64.iso
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 2, lineHeight: 1.65 }}>
-            Debian 13 (Trixie) + KDE Plasma 6 Wayland Hybrid UEFI &amp; Calamares LUKS2 Installer ISO. Ships with Sovereign Agent Bridge (<code>:8102</code>), STDP Neuro-Memory (<code>:8094</code>), Vaēlor L1 (<code>:8140</code>), Hermes-Zoth orchestrator, 83 preloaded sovereign tools (56 Web/WebGPU + 27 CLI), and Kali + Parrot security parity.
+            Debian 13 (Trixie) + KDE Plasma 6 Wayland Hybrid UEFI &amp; Calamares LUKS2 Installer ISO. Ships with 87 open-access tools (43 in-browser/WebGPU + 44 CLI/daemon/hybrid, 45 workstations), 444 prebuilt chroot CLI binaries (<code>non_exec=0</code>), 146 automated hygiene/security tests (0 Gitleaks leaks), <code>zoth-vps v2.6</code>, <code>zoth-disk-guard</code>, <code>zoth-sandbox</code>, <code>zothnet-tor-mode</code>, <code>zoth-test-fleet</code>/<code>zoth-test-heal</code>, <code>zoth-autobot v3.3.0</code>, and <code>hermes-webchat v2.3.0</code>.
           </Typography>
           <Box sx={{ p: 1.5, mb: 2.5, borderRadius: 2, bgcolor: '#07080D', border: '1px solid rgba(212, 175, 55, 0.35)', fontFamily: mono, fontSize: '0.73rem', fontWeight: 600, color: '#F5E6AB', overflowWrap: 'anywhere', wordBreak: 'break-word' }}>
-            $ bash zothos-join-iso.sh &amp;&amp; sudo dd if=zothos-3.4.0-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync
+            $ curl -fsSL https://zothos.nullai.tech/install.sh | bash -s -- --verify-iso ./zothos-3.4-amd64.iso
           </Box>
           <Box sx={{ display: 'flex', gap: 1.2, flexWrap: 'wrap' }}>
             <Button
@@ -244,13 +246,13 @@ sha256sum live-image-amd64.hybrid.iso > zothos-3.4.0-amd64.iso.sha256`;
               startIcon={<ContentCopyIcon />}
               onClick={() =>
                 copyText(
-                  'bash zothos-join-iso.sh && sudo dd if=zothos-3.4.0-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync',
-                  'ISO join & USB dd flash command',
+                  'curl -fsSL https://zothos.nullai.tech/install.sh | bash -s -- --verify-iso ./zothos-3.4-amd64.iso',
+                  'install.sh ISO verification command',
                 )
               }
               sx={{ fontFamily: mono, fontWeight: 700 }}
             >
-              Copy Flash Cmd
+              Copy Verify Cmd
             </Button>
           </Box>
         </Paper>
@@ -329,14 +331,14 @@ sha256sum live-image-amd64.hybrid.iso > zothos-3.4.0-amd64.iso.sha256`;
             }}
           />
           <Typography sx={{ fontFamily: mono, fontSize: '0.74rem', fontWeight: 800, color: gold }}>
-            zothos-lite-1.2-amd64.iso (~400 MB)
+            zothos-lite-1.3.0-amd64.iso
           </Typography>
         </Box>
         <Typography variant="h4" sx={{ mb: 1 }}>
-          ZothOS-Lite v1.2 — Tails-Style Amnesic Live USB/ISO OS
+          ZothOS-Lite v1.3.0 — Dual-Boot Sandbox &amp; ZothNet Privacy Edition
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 2, lineHeight: 1.65 }}>
-          Boots 100% into volatile RAM (<code>toram noswap</code>) on universal x86_64 hardware, wiping all session state on power-off unless explicitly persisted via encrypted USB/cloud storage (<code>zoth-lite-storage</code>). Ships with <strong>56 curated AI models across 8 providers</strong>, <strong>ZothNet 3-hop Sphinx mixnet</strong>, and AZOTH Braille AI.
+          Boots 100% into volatile RAM (<code>toram noswap</code>) on universal x86_64 hardware with volatile RAM Ed25519/X25519 <code>.zoth</code> identity rotation, 3/5-hop Sphinx + chaff toggle, <code>zoth-lite-net</code>, <strong>56 curated AI models across 8 providers</strong>, <strong>ZothNet v1.3.0</strong> multi-circuit mixnet + SOCKS5 onion proxy, and optional USB/cloud encrypted persistence (<code>zoth-lite-storage</code>).
         </Typography>
         <Box sx={{ display: 'flex', gap: 1.2, flexWrap: 'wrap' }}>
           <Button
@@ -428,7 +430,7 @@ sha256sum live-image-amd64.hybrid.iso > zothos-3.4.0-amd64.iso.sha256`;
           minRows={2}
           value={verifyExpect}
           onChange={(e) => setVerifyExpect(e.target.value)}
-          placeholder="Paste expected hash, e.g.  ba7816bf…  zothos-3.4.0-amd64.iso"
+          placeholder="Paste expected hash, e.g.  ba7816bf…  zothos-3.4-amd64.iso"
           spellCheck={false}
           sx={{ mb: 2, '& .MuiInputBase-input': { fontFamily: mono, fontSize: '0.78rem' } }}
         />

@@ -194,11 +194,23 @@ test('React tree has no string-built script sinks', () => {
   assert.equal(inline, 0, 'no string-based inline handlers allowed (React props only)');
 });
 
-test('public/api/tools.json is valid JSON with 83-tool parity', () => {
+test('public/api/tools.json is valid JSON with 87-tool parity and zero dead obsidian-tracker URLs', () => {
   const raw = readRepoFile('public/api/tools.json');
+  assert.ok(!raw.includes('zs-obsidian-tracker.nullai.tech'), 'public/api/tools.json must not reference dead zs-obsidian-tracker.nullai.tech');
   const data = JSON.parse(raw);
   const count = data.tool_count ?? data.count;
-  assert.equal(count, 83, `Expected 83-tool parity in public/api/tools.json, got ${count}`);
+  assert.equal(count, 87, `Expected 87-tool parity in public/api/tools.json, got ${count}`);
   assert.ok(Array.isArray(data.tools), 'public/api/tools.json must contain a tools array');
-  assert.equal(data.tools.length, 83, `Expected 83 entries in tools array, got ${data.tools.length}`);
+  assert.equal(data.tools.length, 87, `Expected 87 entries in tools array, got ${data.tools.length}`);
+});
+
+test('public/install.sh exists, is executable, and has valid bash syntax header', () => {
+  const fullPath = path.join(ROOT, 'public', 'install.sh');
+  assert.ok(fs.existsSync(fullPath), 'Expected public/install.sh to exist');
+  const text = fs.readFileSync(fullPath, 'utf8');
+  assert.ok(text.startsWith('#!/usr/bin/env bash'), 'public/install.sh must begin with bash shebang');
+  assert.ok(text.includes('zothos-3.4-amd64.iso'), 'public/install.sh must reference zothos-3.4-amd64.iso');
+  assert.ok(text.includes('zoth-sandbox audit-chroot'), 'public/install.sh must reference zoth-sandbox audit-chroot');
+  const mode = fs.statSync(fullPath).mode;
+  assert.ok((mode & 0o111) !== 0, 'public/install.sh must be executable');
 });

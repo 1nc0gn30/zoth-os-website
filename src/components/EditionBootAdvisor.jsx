@@ -38,7 +38,7 @@ const HARDWARE_PROFILES = [
     id: 'gpu-rig',
     label: '32–128 GB GPU Swarm Rig',
     ramGb: 64,
-    desc: 'Discrete GPU host running local Ollama 14B/32B + 56 WebGPU tools.',
+    desc: 'Discrete GPU host running local Ollama 14B/32B + 43 WebGPU tools.',
     v34Bonus: 46,
     liteBonus: 8,
   },
@@ -90,13 +90,13 @@ const NETWORK_PROFILES = [
   },
   {
     id: 'sphinx',
-    label: 'ZothNet 3-Hop Sphinx Mixnet',
+    label: 'ZothNet v1.3.0 3/5-Hop Sphinx + Chaff',
     v34Bonus: 18,
     liteBonus: 32,
   },
   {
     id: 'ghostmode',
-    label: 'Ghostmode Transparent Tor',
+    label: 'zothnet-tor-mode Transparent Tor',
     v34Bonus: 22,
     liteBonus: 26,
   },
@@ -163,7 +163,7 @@ const INSPECTOR_TARGETS = [
     name: 'Hermes-Zoth Orchestrator',
     port: 'CLI + :8102',
     accent: '#F59E0B',
-    edition: 'Both v3.4.0 & Lite v1.2',
+    edition: 'Both v3.4.0 & Lite v1.3.0',
     summary: 'Nous Research Hermes Agent sovereign orchestrator plugin wiring 70+ skills directly into ZothOS daemons and 56 curated models.',
     curlCmd: 'curl -fsS http://127.0.0.1:8102/v1/orchestrator/hermes | jq .',
     cliCmd: 'hermes --plugin hermes-zoth --model hermes/deepseek-flash',
@@ -181,13 +181,14 @@ const INSPECTOR_TARGETS = [
     name: 'ZothOS-Lite 56-Model Router',
     port: ':8145',
     accent: '#10B981',
-    edition: 'ZothOS-Lite v1.2',
-    summary: 'Amnesic Monotone (#F7F7F4 / #000000) Live OS model router spanning 56 curated models across 8 providers + Kokoro 82M ONNX voice.',
+    edition: 'ZothOS-Lite v1.3.0',
+    summary: 'Dual-Boot Sandbox & ZothNet Privacy Edition model router spanning 56 curated models across 8 providers + volatile RAM .zoth identity rotation.',
     curlCmd: 'curl -fsS http://127.0.0.1:8145/api/models | jq .summary',
-    cliCmd: 'zoth-lite-models --list --providers 8',
+    cliCmd: 'zoth-lite-net status --rotate-id && zoth-lite-models --list --providers 8',
     sampleJson: `{
-  "edition": "ZothOS-Lite v1.2 (toram noswap)",
+  "edition": "ZothOS-Lite v1.3.0 (Dual-Boot Sandbox & ZothNet Privacy)",
   "palette": ["#F7F7F4", "#000000"],
+  "identityRotation": "Volatile RAM Ed25519/X25519 .zoth",
   "curatedModels": 56,
   "providers": ["Ollama", "Hermes/Nous", "DeepSeek", "OpenRouter", "OpenAI", "Anthropic", "Gemini", "Groq"],
   "embodiedAgent": "AZOTH U+2800 Braille + Kokoro 82M TTS"
@@ -195,20 +196,21 @@ const INSPECTOR_TARGETS = [
   },
   {
     id: 'zothnet-sphinx',
-    name: 'ZothNet 3-Hop Sphinx Mixnet',
-    port: 'P2P Mesh',
+    name: 'ZothNet v1.3.0 Sphinx Mixnet',
+    port: ':9900 + SOCKS5',
     accent: '#A855F7',
-    edition: 'Both v3.4.0 & Lite v1.2',
-    summary: 'Metadata-resistant 3-hop Sphinx packet mixnet with fixed-size encrypted cells, decoy cover traffic, and zero cloud relays.',
-    curlCmd: 'curl -fsS https://zothnet.nullai.tech/api/status || zothnet status --json',
-    cliCmd: 'zothnet route --hops 3 --cipher sphinx-chacha20 --verify',
+    edition: 'Both v3.4.0 & Lite v1.3.0',
+    summary: 'Multi-circuit 3/5-hop Sphinx 1,280B mixnet, RFC 1928 loopback SOCKS5 onion proxy (--socks5), adaptive cover-traffic chaff, and 15 MCP tools.',
+    curlCmd: 'curl -fsS http://127.0.0.1:9900/api/status | jq .',
+    cliCmd: 'zothnet --socks5 127.0.0.1:9050 --hops 3 --chaff on',
     sampleJson: `{
-  "network": "zothnet-sphinx-v1",
+  "network": "zothnet-v1.3.0",
   "portal": "https://zothnet.nullai.tech",
-  "circuitHops": 3,
-  "packetFormat": "Sphinx-2048B Constant-Rate",
-  "dnsLeak": false,
-  "coverTraffic": "ENABLED"
+  "circuitHops": "3-hop / 5-hop multi-circuit",
+  "packetFormat": "Sphinx-1280B Constant-MTU",
+  "socks5Proxy": "127.0.0.1:9050",
+  "mcpTools": 15,
+  "coverTrafficChaff": "ENABLED"
 }`,
   },
 ];
@@ -255,9 +257,9 @@ export default function EditionBootAdvisor({ compact = false }) {
   }, [hwId, persistId, netId, overrideEdition]);
 
   const activeIso =
-    recommendation.winner === 'v34' ? 'zothos-3.4.0-amd64.iso' : 'zothos-lite-1.2-amd64.iso';
+    recommendation.winner === 'v34' ? 'zothos-3.4-amd64.iso' : 'zothos-lite-1.3.0-amd64.iso';
   const activeVolume =
-    recommendation.winner === 'v34' ? 'ZOTHOS_3_4_SOVEREIGN' : 'ZOTHOS_LITE_1_2_TORAM';
+    recommendation.winner === 'v34' ? 'ZOTHOS_3_4_SOVEREIGN' : 'ZOTHOS_LITE_1_3_PRIVACY';
   const activeReleaseUrl =
     recommendation.winner === 'v34'
       ? 'https://github.com/1nc0gn30/zoth-os/releases/latest'
@@ -273,7 +275,7 @@ export default function EditionBootAdvisor({ compact = false }) {
       `# 1. Inspect removable drives first — confirm ${cleanUsbDev} is your USB stick`,
       `lsblk -o NAME,SIZE,MODEL,TRAN ${cleanUsbDev}`,
       ``,
-      `# 2. Flash ${activeIso} (${isLite ? 'ZothOS-Lite v1.2 Amnesic toram Live USB' : 'ZothOS v3.4.0 Full KDE Plasma 6 Workstation'})`,
+      `# 2. Flash ${activeIso} (${isLite ? 'ZothOS-Lite v1.3.0 Dual-Boot Sandbox & ZothNet Privacy Live USB' : 'ZothOS v3.4.0 Full KDE Plasma 6 Workstation'})`,
       `sudo dd if=${activeIso} of=${cleanUsbDev} bs=4M status=progress conv=fsync && sync`,
     ].join('\n');
 
@@ -295,8 +297,8 @@ export default function EditionBootAdvisor({ compact = false }) {
           `# Kernel Boot Parameters (Amnesic Monotone #F7F7F4 / #000000 Live Session):`,
           `${bootFlags}`,
           ``,
-          `# Post-Boot Model Router & ZothNet 3-Hop Sphinx Mixnet Check:`,
-          `zoth-lite-models --list && zothnet status --hops 3 --sphinx`,
+          `# Post-Boot Volatile RAM Identity, Model Router & ZothNet v1.3.0 Sphinx Check:`,
+          `zoth-lite-net status --rotate-id && zoth-lite-models --list`,
           `curl -fsS http://127.0.0.1:8145/api/status | jq .`,
         ].join('\n')
       : [
@@ -347,7 +349,7 @@ export default function EditionBootAdvisor({ compact = false }) {
         <Typography variant="h2" sx={{ color: textPrimary, mb: 1.2 }}>
           Choose Your Sovereign Substrate:{' '}
           <Box component="span" className="text-gradient-gold">
-            Workstation v3.4.0 vs Monotone Lite v1.2
+            Workstation v3.4.0 vs Monotone Lite v1.3.0
           </Box>
         </Typography>
         <Typography sx={{ color: textSecondary, maxWidth: '72ch', lineHeight: 1.65 }}>
@@ -553,10 +555,10 @@ export default function EditionBootAdvisor({ compact = false }) {
 
             <Stack spacing={0.9} sx={{ mb: 2.2, flex: 1 }}>
               {[
-                '83 Preloaded Sovereign Tools: 56 Web/WebGPU + 27 CLI across 82 public GitHub repos',
-                '23+ System Daemons: Sovereign Agent Bridge (:8102), STDP Neuro-Memory (:8094), Vaēlor L1 (:8140)',
-                'Hermes-Zoth Orchestrator + 163 MCP Server Registry + Ring 0–3 Kernel Isolation',
-                'Kali Rolling + Parrot Security surgical APT parity & Argon2id RAM Vault (:8787)',
+                '87 Open-Access Tools: 43 in-browser/WebGPU + 44 CLI/daemon/hybrid across 45 workstations',
+                '444 Prebuilt Chroot CLI Binaries (non_exec=0) & 146 Automated Hygiene/Security Tests (Gitleaks 0 leaks)',
+                'Ops Fleet: zoth-vps v2.6, zoth-disk-guard, zoth-sandbox, zothnet-tor-mode, zoth-test-fleet/heal, zoth-autobot v3.3.0, hermes-webchat v2.3.0',
+                'Sovereign Agent Bridge (:8102), STDP Neuro-Memory (:8094), Vaēlor L1 (:8140) & ZothNet v1.3.0 Mixnet',
               ].map((line) => (
                 <Box key={line} sx={{ display: 'flex', alignItems: 'flex-start', gap: 1 }}>
                   <CheckCircleIcon sx={{ fontSize: 16, color: gold, mt: 0.3, flexShrink: 0 }} />
@@ -636,17 +638,17 @@ export default function EditionBootAdvisor({ compact = false }) {
             </Box>
 
             <Typography variant="h4" sx={{ color: textPrimary, mb: 0.8 }}>
-              ZothOS-Lite v1.2 Amnesic toram Live USB
+              ZothOS-Lite v1.3.0 — Dual-Boot Privacy Live USB
             </Typography>
             <Typography variant="body2" sx={{ color: textSecondary, mb: 2, lineHeight: 1.6 }}>
-              Tails-style Monotone (<code>#F7F7F4</code> / <code>#000000</code>) Live USB/ISO OS booting 100% into volatile RAM with zero disk trace.
+              Dual-Boot Sandbox &amp; ZothNet Privacy Edition in Monotone (<code>#F7F7F4</code> / <code>#000000</code>), booting 100% into volatile RAM.
             </Typography>
 
             <Stack spacing={0.9} sx={{ mb: 2.2, flex: 1 }}>
               {[
+                'Volatile RAM Ed25519/X25519 .zoth identity rotation with zero host disk trace',
+                '3/5-hop Sphinx 1,280B + adaptive cover-traffic chaff toggle & zoth-lite-net supervisor',
                 '56 Curated Models Across 8 Providers: Ollama, Hermes/Nous, DeepSeek, OpenRouter, OpenAI, Anthropic, Gemini & Groq',
-                'toram RAM-Only Zero-Trace Boot on universal x86_64 hardware (~400 MB Live ISO)',
-                'ZothNet 3-Hop Sphinx Mixnet + Chain of Thoughts (zoth-cot) SHA-256 Merkle Memory DAG',
                 'Optional USB / Cloud Encrypted Persistence (zoth-lite-storage) + AZOTH Braille Voice AI',
               ].map((line) => (
                 <Box key={line} sx={{ display: 'flex', alignItems: 'flex-start', gap: 1 }}>
@@ -668,7 +670,7 @@ export default function EditionBootAdvisor({ compact = false }) {
                 }}
                 sx={{ fontFamily: mono, fontWeight: 800, fontSize: '0.72rem' }}
               >
-                {recommendation.winner === 'lite' ? 'Selected for USB Flash' : 'Select Lite v1.2 ISO'}
+                {recommendation.winner === 'lite' ? 'Selected for USB Flash' : 'Select Lite v1.3.0 ISO'}
               </Button>
               <Button
                 size="small"

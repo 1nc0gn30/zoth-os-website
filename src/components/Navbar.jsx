@@ -207,7 +207,7 @@ export default function Navbar({ onToggleTheme }) {
                 color: dark ? '#F7F7F4' : '#0A0D14',
               }}
             >
-              ZothOS-Lite v1.2
+              ZothOS-Lite v1.3.0
             </Button>
 
             <Button
@@ -341,7 +341,7 @@ export default function Navbar({ onToggleTheme }) {
             rel="noopener noreferrer"
             sx={{ fontFamily: mono, fontWeight: 700, minHeight: 44 }}
           >
-            ZothOS-Lite v1.2 Live OS ↗
+            ZothOS-Lite v1.3.0 Live OS ↗
           </Button>
           <Button
             variant="outlined"
@@ -351,7 +351,7 @@ export default function Navbar({ onToggleTheme }) {
             rel="noopener noreferrer"
             sx={{ fontFamily: mono, fontWeight: 700, minHeight: 44 }}
           >
-            Zoth Studio v2 (83 Tools) ↗
+            Zoth Studio v2 (87 Tools) ↗
           </Button>
           <Button
             variant="contained"

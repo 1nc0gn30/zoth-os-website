@@ -1,53 +1,62 @@
-# ZothOS Linux v3.4.0 & ZothOS-Lite v1.2 — Complete Technical Grounding Specification (llms-full.txt)
+# ZothOS Linux v3.4.0 & ZothOS-Lite v1.3.0 — Complete Technical Grounding Specification (llms-full.txt)
 
 > Canonical URL: https://zothos.nullai.tech/llms-full.txt
 > Companion Studio: https://zoth.nullai.tech
 > Companion Live USB OS: https://zothos-lite.nullai.tech
+> Companion Mixnet: https://zothnet.nullai.tech
+> Bootstrap Helper: https://zothos.nullai.tech/install.sh
 > Maintainer: Neal Frazier Tech (@1nc0gn30) • NullAI Platform (https://nullai.tech)
-> Version: ZothOS v3.4.0-amd64 + ZothOS-Lite v1.2 (Debian 13 Trixie • Linux 6.12 Hybrid UEFI • KDE Plasma 6 Wayland)
+> Version: ZothOS v3.4.0 (`zothos-3.4-amd64.iso`) + ZothOS-Lite v1.3.0 + ZothNet v1.3.0 (Debian 13 Trixie • Linux 6.12 Hybrid UEFI • KDE Plasma 6 Wayland)
+> Last Verified: 2026-12-13
 
 ================================================================================
 SECTION 1: EXECUTIVE SUMMARY & DUAL-EDITION ARCHITECTURE
 ================================================================================
 ZothOS provides two complementary sovereign Linux distributions engineered for autonomous AI agents, offensive security operators, and zero-telemetry privacy:
 
-1. ZothOS v3.4.0 (Full KDE Plasma 6 Wayland Workstation):
+1. ZothOS v3.4.0 (`zothos-3.4-amd64.iso` — Full KDE Plasma 6 Wayland Workstation):
    - Debian 13 (Trixie) + Linux 6.12 Hybrid UEFI with surgical APT pinning (900 Debian Trixie, 400 Kali Rolling & Parrot Security).
-   - 23+ localhost loopback system daemons bound strictly to 127.0.0.1, anchored by Sovereign Agent Bridge (:8102), STDP Neuro-Memory (:8094), Vaēlor L1 PoUW DAG (:8140), Zoth Sovereign Vault (:8787), Zoth-Relay (:8765), and Zoth Civilization (:9393).
-   - 83 preloaded sovereign tools (56 client-side Web/WebGPU workstations + 27 CLI/daemon engines across 82 public GitHub repositories).
-   - Hermes-Zoth orchestrator plugin bridging Nous Research Hermes Agent into local MCP clusters and Ring 0–3 kernel sandboxes.
+   - 87 open-access tools (43 in-browser/WebGPU + 44 CLI/daemon/hybrid across 45 workstations).
+   - 444 prebuilt chroot CLI binaries (`non_exec=0`) verified by `zoth-sandbox audit-chroot` and 146 automated hygiene/security tests (Gitleaks 0 leaks) driven by `zoth-test-fleet` / `zoth-test-heal`.
+   - Core v3.4.0 system tools: `zoth-vps v2.6`, `zoth-disk-guard`, `zoth-sandbox`, `zothnet-tor-mode`, `zoth-test-fleet`/`zoth-test-heal`, `zoth-autobot v3.3.0`, and `hermes-webchat v2.3.0`.
+   - Loopback system daemons bound strictly to 127.0.0.1, anchored by Sovereign Agent Bridge (:8102), STDP Neuro-Memory (:8094), Vaēlor L1 PoUW DAG (:8140), Zoth Sovereign Vault (:8787), Zoth-Relay (:8765), and Zoth Civilization (:9393).
    - Hardware-enforced < 55.0°C thermal ceiling (no_turbo=1, 0 RPM silent passive fan curve, monitored by zoth-sentinel & zoth-heal).
 
-2. ZothOS-Lite v1.2 (https://zothos-lite.nullai.tech — Amnesic Monotone Live USB/ISO OS):
-   - Tails-style Monotone (#F7F7F4 Alabaster / #000000 Ink) Live ISO (~400 MB) booting 100% into volatile RAM (`toram noswap`) for zero forensic host trace on universal x86_64 hardware.
+2. ZothOS-Lite v1.3.0 (https://zothos-lite.nullai.tech — Dual-Boot Sandbox & ZothNet Privacy Edition):
+   - Tails-style Monotone (#F7F7F4 Alabaster / #000000 Ink) Live ISO booting 100% into volatile RAM (`toram noswap`) for zero forensic host trace on universal x86_64 hardware.
+   - Volatile RAM Ed25519/X25519 `.zoth` identity rotation with zero disk writes.
+   - 3/5-hop Sphinx + adaptive cover-traffic chaff toggle and `zoth-lite-net` dual-boot privacy network supervisor.
    - Supports 56 curated AI models across 8 providers (Ollama Local, Hermes/Nous featuring DeepSeek Flash, DeepSeek, OpenRouter, OpenAI, Anthropic, Google Gemini, Groq).
-   - Integrated ZothNet 3-hop Sphinx mixnet (https://zothnet.nullai.tech) for metadata-resistant onion packet transport.
    - Optional USB LUKS2 or encrypted cloud persistence (`zoth-lite-storage`), Chain of Thoughts (`zoth-cot`) SHA-256 Merkle working memory DAG, and AZOTH embodied U+2800 Braille AI + Kokoro 82M ONNX Neural TTS.
 
+3. ZothNet v1.3.0 (https://zothnet.nullai.tech — Multi-Circuit Sphinx 1,280B Mixnet):
+   - Multi-circuit 3-hop/5-hop Sphinx 1,280-byte constant-MTU mixnet, RFC 1928 loopback SOCKS5 onion proxy (`--socks5`), pluggable transports, and 15 MCP tools pre-integrated into ZothOS v3.4.0 and ZothOS-Lite v1.3.0.
+
 ================================================================================
-SECTION 2: CORE LOOPBACK SYSTEM DAEMONS (127.0.0.1 ENCLAVE MESH)
+SECTION 2: CORE LOOPBACK SYSTEM DAEMONS & VERIFIED CLI FLEET
 ================================================================================
 - :8102 — sovereign-agent-bridge (Ed25519 capability leases, Ring 0–3 IPC, Hermes-Zoth & AGY coordinator)
 - :8094 — neuro-memory-daemon (Biomorphic 3-Factor STDP synaptic vector memory & SQLite HNSW graph)
 - :8140 — vaelor-l1-dag (100-Agent Proof-of-Useful-Work DAG ledger, Ed25519 + BLAKE2b consensus)
-- :8145 — zothos-lite-workstation (Monotone #F7F7F4/#000000 desktop, 56-model router, AZOTH Braille AI)
+- :8145 — zothos-lite-workstation (ZothOS-Lite v1.3.0 Dual-Boot Sandbox, 56-model router, zoth-lite-net, AZOTH Braille AI)
 - :8787 — zoth-vault-daemon (Rust Argon2id + ChaCha20-Poly1305 mlockall RAM-only secret injector)
 - :8765 — zoth-relay (Systemd Landlock multi-agent HTTP/MCP bridge with 288-bit scoped tokens)
 - :9393 — zoth-civilization (23 Pantheon Agents autonomous society & task simulation)
+- :9900 — zothnet (ZothNet v1.3.0 multi-circuit Sphinx 1,280B mixnet + SOCKS5 onion proxy + 15 MCP tools)
 - :9989 — zoth-cursor-daemon (60 FPS KDE Plasma 6 Wayland SHM pointer telemetry)
-- :8095–:8120 — Egress Sentinel, Mock Twin, Prompt Firewall, Flight Recorder, Cgroups Capsule Jail, Policy Auditor, MCP-Lens, Budget Sentinel, Gods-Eye OSINT, Voice Call, and Autonomous Commerce Connectors
-- :8148–:8151 — Pixel-Cast, Zoth-OSINT 24-Tool Graph, WCAG Contrast Guard, Zoth Obsidian Tracker
+- Operations CLI Fleet (444 executable chroot binaries, non_exec=0): `zoth-vps v2.6`, `zoth-disk-guard`, `zoth-sandbox`, `zothnet-tor-mode`, `zoth-test-fleet`, `zoth-test-heal`, `zoth-autobot v3.3.0`, `hermes-webchat v2.3.0`, `zoth-lite-net`
 
 ================================================================================
 SECTION 3: SOVEREIGN ECOSYSTEM & OPEN-ACCESS SUPPORT
 ================================================================================
 - NullAI Platform: https://nullai.tech
-- Zoth Studio v2 (83 Sovereign Tools): https://zoth.nullai.tech
-- ZothOS-Lite v1.2: https://zothos-lite.nullai.tech
+- Zoth Studio v2 (87 Open-Access Tools · 45 Workstations): https://zoth.nullai.tech
+- ZothOS-Lite v1.3.0 (Dual-Boot Sandbox & ZothNet Privacy Edition): https://zothos-lite.nullai.tech
+- ZothNet v1.3.0 (Multi-Circuit Sphinx 1,280B Mixnet + SOCKS5 + 15 MCP Tools): https://zothnet.nullai.tech
 - Zoth Civilization (23 Pantheon Agents): https://zoth-civilization.netlify.app
-- ZothNet (3-Hop Sphinx Mixnet): https://zothnet.nullai.tech
 - FieldKit: https://nullai.tech/fieldkit
 - 1nc0gn30 Hub (Neal Frazier Tech): https://1nc0gn30.si
+- Bootstrap Verification Script: https://zothos.nullai.tech/install.sh
 - 100% Free & Open-Access Support:
   - Buy Us a Coffee (Stripe): https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X
   - Solana Wallet Tip: GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK

@@ -28,7 +28,7 @@ export default function Footer() {
   };
 
   const osSections = [
-    { label: 'ZothOS v3.4.0 & Lite v1.2 Overview', to: '/' },
+    { label: 'ZothOS v3.4.0 & Lite v1.3.0 Overview', to: '/' },
     { label: 'Zoth-Pill Live Desktop & Shell', to: '/desktop' },
     { label: '23+ Loopback Daemons (:8102, :8094, :8140)', to: '/daemons' },
     { label: 'Kali + Parrot Arsenal & Zoth Vault (:8787)', to: '/security' },
@@ -39,10 +39,10 @@ export default function Footer() {
 
   const ecosystemLinks = [
     { label: 'NullAI Platform (nullai.tech)', href: 'https://nullai.tech' },
-    { label: 'Zoth Studio v2 — 83 Sovereign Tools (zoth.nullai.tech)', href: 'https://zoth.nullai.tech' },
-    { label: 'ZothOS-Lite v1.2 Live OS (zothos-lite.nullai.tech)', href: 'https://zothos-lite.nullai.tech' },
+    { label: 'Zoth Studio v2 — 87 Open-Access Tools (zoth.nullai.tech)', href: 'https://zoth.nullai.tech' },
+    { label: 'ZothOS-Lite v1.3.0 Dual-Boot Privacy OS (zothos-lite.nullai.tech)', href: 'https://zothos-lite.nullai.tech' },
     { label: 'Zoth Civilization — 23 Pantheon Agents', href: 'https://zoth-civilization.netlify.app' },
-    { label: 'ZothNet — 3-Hop Sphinx Mixnet (zothnet.nullai.tech)', href: 'https://zothnet.nullai.tech' },
+    { label: 'ZothNet v1.3.0 — Sphinx 1,280B Mixnet + SOCKS5 (zothnet.nullai.tech)', href: 'https://zothnet.nullai.tech' },
     { label: 'FieldKit — Offline Field Ops (nullai.tech/fieldkit)', href: 'https://nullai.tech/fieldkit' },
     { label: '1nc0gn30 Hub (1nc0gn30.si)', href: 'https://1nc0gn30.si' },
     { label: 'ZothOS Portal Repo (1nc0gn30/zoth-os-website)', href: 'https://github.com/1nc0gn30/zoth-os-website' },
@@ -56,6 +56,7 @@ export default function Footer() {
     { label: 'A2A Agent Card (.well-known/agent.json)', href: '/.well-known/agent.json' },
     { label: 'LLM Context (llms.txt)', href: '/llms.txt' },
     { label: 'LLM Deep Corpus (llms-full.txt)', href: '/llms-full.txt' },
+    { label: 'Bootstrap Verify Helper (install.sh)', href: '/install.sh' },
     { label: 'Sitemap Index (sitemap.xml)', href: '/sitemap.xml' },
   ];
 
@@ -91,7 +92,7 @@ export default function Footer() {
               100% FREE &amp; OPEN-ACCESS SOVEREIGN INFRASTRUCTURE • ZERO PAYWALLS
             </Typography>
             <Typography variant="body2" sx={{ color: isDark ? '#CBD5E1' : '#334155', lineHeight: 1.55 }}>
-              ZothOS v3.4.0, ZothOS-Lite v1.2, all 83 preloaded sovereign tools, and the custom ISO synthesis studio are unlocked forever. Support independent open-source engineering:
+              ZothOS v3.4.0, ZothOS-Lite v1.3.0, ZothNet v1.3.0, all 87 open-access tools, and the custom ISO synthesis studio are unlocked forever. Support independent open-source engineering:
             </Typography>
           </Box>
           <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.2, alignItems: 'center', flexShrink: 0 }}>
@@ -142,13 +143,13 @@ export default function Footer() {
                 pl: 2,
               }}
             >
-              Debian 13 (Trixie) + KDE Plasma 6 Wayland Sovereign AI Workstation shipping 23+ localhost daemons (:8102 Agent Bridge, :8094 STDP Neuro-Memory, :8140 Vaēlor L1), Hermes-Zoth orchestrator, 83 preloaded sovereign tools (56 Web/WebGPU + 27 CLI across 82 public GitHub repos), and companion ZothOS-Lite v1.2 Amnesic toram Live OS.
+              Debian 13 (Trixie) + KDE Plasma 6 Wayland Sovereign AI Workstation (zothos-3.4-amd64.iso) shipping 87 open-access tools (43 in-browser/WebGPU + 44 CLI/daemon/hybrid, 45 workstations), 444 prebuilt chroot CLI binaries (non_exec=0), 146 automated hygiene/security tests (Gitleaks 0 leaks), and companion ZothOS-Lite v1.3.0 &amp; ZothNet v1.3.0.
             </Typography>
 
             <Stack direction="row" spacing={1.2} flexWrap="wrap" useFlexGap>
               <Chip
                 icon={<TerminalIcon sx={{ fontSize: '0.88rem !important', color: `${isDark ? '#34D399' : '#047857'} !important` }} />}
-                label="23+ DAEMONS • 83 TOOLS"
+                label="87 TOOLS • 444 CHROOT BINARIES"
                 size="small"
                 sx={{
                   fontFamily: mono,

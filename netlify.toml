@@ -1,5 +1,5 @@
 # ==============================================================================
-# ⚡ ZOTHOS LINUX v3.2 PUBLIC WEBSITE — Netlify Production Configuration
+# ⚡ ZOTHOS LINUX v3.4.0 PUBLIC WEBSITE — Netlify Production Configuration
 # ==============================================================================
 
 [build]
@@ -53,6 +53,12 @@
 
 [[headers]]
   for = "/ai.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=UTF-8"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/install.sh"
   [headers.values]
     Content-Type = "text/plain; charset=UTF-8"
     Access-Control-Allow-Origin = "*"

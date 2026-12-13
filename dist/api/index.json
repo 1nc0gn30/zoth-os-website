@@ -1,7 +1,8 @@
 {
   "schemaVersion": "3.4.0",
-  "site": "ZothOS Linux v3.4.0 & ZothOS-Lite v1.2",
+  "site": "ZothOS Linux v3.4.0 & ZothOS-Lite v1.3.0",
   "baseUrl": "https://zothos.nullai.tech",
+  "lastVerified": "2026-12-13",
   "accessPolicy": "100% Free & Open-Access (Zero Paywalls)",
   "support": {
     "buyUsACoffeeStripe": "https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X",
@@ -11,6 +12,7 @@
     "llmsTxt": "https://zothos.nullai.tech/llms.txt",
     "llmsFullTxt": "https://zothos.nullai.tech/llms-full.txt",
     "aiTxt": "https://zothos.nullai.tech/ai.txt",
+    "installScript": "https://zothos.nullai.tech/install.sh",
     "servicesApi": "https://zothos.nullai.tech/api/services.json",
     "toolsApi": "https://zothos.nullai.tech/api/tools.json",
     "faqApi": "https://zothos.nullai.tech/api/faq.json",
@@ -22,30 +24,42 @@
     {
       "id": "zothos-v3.4.0",
       "name": "ZothOS v3.4.0 Full KDE Plasma 6 Wayland Workstation",
+      "iso": "zothos-3.4-amd64.iso",
       "base": "Debian 13 (Trixie) + Linux 6.12 Hybrid UEFI",
-      "daemons": "23+ system daemons (:8102 Sovereign Agent Bridge, :8094 STDP Neuro-Memory, :8140 Vaēlor L1, :8787 Argon2id Vault)",
-      "tools": "83 preloaded sovereign tools (56 Web/WebGPU + 27 CLI across 82 public GitHub repos)",
-      "orchestrator": "Hermes-Zoth",
+      "tools": "87 open-access tools (43 in-browser/WebGPU + 44 CLI/daemon/hybrid, 45 workstations)",
+      "chrootBinaries": "444 prebuilt chroot CLI binaries (non_exec=0)",
+      "securityTests": "146 automated hygiene/security tests (Gitleaks 0 leaks)",
+      "opsSuite": [
+        "zoth-vps v2.6",
+        "zoth-disk-guard",
+        "zoth-sandbox",
+        "zothnet-tor-mode",
+        "zoth-test-fleet / zoth-test-heal",
+        "zoth-autobot v3.3.0",
+        "hermes-webchat v2.3.0"
+      ],
+      "daemons": "Loopback system daemons (:8102 Sovereign Agent Bridge, :8094 STDP Neuro-Memory, :8140 Vaēlor L1, :8787 Argon2id Vault, :9900 ZothNet v1.3.0)",
       "repo": "https://github.com/1nc0gn30/zoth-os"
     },
     {
-      "id": "zothos-lite-v1.2",
-      "name": "ZothOS-Lite v1.2 Amnesic Monotone Live USB/ISO OS",
+      "id": "zothos-lite-v1.3.0",
+      "name": "ZothOS-Lite v1.3.0 — Dual-Boot Sandbox & ZothNet Privacy Edition",
       "url": "https://zothos-lite.nullai.tech",
       "palette": ["#F7F7F4", "#000000"],
       "boot": "toram RAM-only zero-trace boot on universal x86_64 hardware",
+      "identity": "Volatile RAM Ed25519/X25519 .zoth identity rotation",
       "models": "56 curated models across 8 providers",
-      "network": "ZothNet 3-hop Sphinx mixnet (https://zothnet.nullai.tech)",
+      "network": "ZothNet v1.3.0 3/5-hop Sphinx + chaff toggle & zoth-lite-net",
       "persistence": "Optional USB/cloud encrypted persistence (zoth-lite-storage)",
       "repo": "https://github.com/1nc0gn30/zothos-lite"
     }
   ],
   "ecosystem": [
     { "name": "NullAI Platform", "url": "https://nullai.tech" },
-    { "name": "Zoth Studio v2 (83 Sovereign Tools)", "url": "https://zoth.nullai.tech" },
-    { "name": "ZothOS-Lite v1.2", "url": "https://zothos-lite.nullai.tech" },
+    { "name": "Zoth Studio v2 (87 Open-Access Tools · 45 Workstations)", "url": "https://zoth.nullai.tech" },
+    { "name": "ZothOS-Lite v1.3.0", "url": "https://zothos-lite.nullai.tech" },
+    { "name": "ZothNet v1.3.0 (Multi-Circuit Sphinx 1,280B Mixnet + SOCKS5 + 15 MCP Tools)", "url": "https://zothnet.nullai.tech" },
     { "name": "Zoth Civilization (23 Pantheon Agents)", "url": "https://zoth-civilization.netlify.app" },
-    { "name": "ZothNet (3-Hop Sphinx Mixnet)", "url": "https://zothnet.nullai.tech" },
     { "name": "FieldKit", "url": "https://nullai.tech/fieldkit" },
     { "name": "1nc0gn30 Hub", "url": "https://1nc0gn30.si" }
   ],

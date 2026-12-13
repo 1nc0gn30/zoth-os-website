@@ -312,19 +312,19 @@ const AX_ENDPOINTS = [
     mime: 'text/markdown',
     purpose: 'Concise LLM Grounding Summary for Perplexity, ClaudeBot, GPTBot & AGY',
     tokens: '~510 tokens',
-    preview: `# ZothOS Linux v3.4.0 & ZothOS-Lite v1.2 — Machine-Readable LLM Context (llms.txt)
+    preview: `# ZothOS Linux v3.4.0 & ZothOS-Lite v1.3.0 — Machine-Readable LLM Context (llms.txt)
 > The Sovereign AI, Cryptographic Vault & Offensive Security Operating System
-- Base: Debian 13 (Trixie) + Linux 6.12 Hybrid UEFI + Kali & Parrot APT Pinning
-- Desktop: KDE Plasma 6.3 Wayland (org.zothos.interactive 3D wallpaper + :9989 cursor daemon)
-- Agents (9): Antigravity (agy), Claude Code, Grok, Aider, Cursor, Cline, Hermes, OpenCode, Ollama
-- Loopback Daemons (23): 127.0.0.1:8094 through :8120, :8765 Relay, :8787 Vault, :9335 Edge, :9393 Zoth Civilization, :9989 Cursor`,
+- Base: Debian 13 (Trixie) + Linux 6.12 Hybrid UEFI (zothos-3.4-amd64.iso) + Kali & Parrot APT Pinning
+- Arsenal: 87 open-access tools (43 in-browser/WebGPU + 44 CLI/daemon/hybrid, 45 workstations), 444 prebuilt chroot CLI binaries (non_exec=0), 146 security tests (0 Gitleaks)
+- Ops Fleet: zoth-vps v2.6, zoth-disk-guard, zoth-sandbox, zothnet-tor-mode, zoth-test-fleet/zoth-test-heal, zoth-autobot v3.3.0, hermes-webchat v2.3.0
+- Privacy: ZothOS-Lite v1.3.0 (volatile RAM .zoth rotation, 3/5-hop Sphinx + chaff, zoth-lite-net, 56 models) + ZothNet v1.3.0 (SOCKS5 + 15 MCP tools)`,
   },
   {
     path: '/llms-full.txt',
     mime: 'text/markdown',
     purpose: 'Complete Deep-Context Specification (APT Pinning, 23 Ports, 4 Reality Pills, MCP)',
     tokens: '~1,850 tokens',
-    preview: `# ZothOS Linux v3.4.0 & ZothOS-Lite v1.2 — Complete Technical Grounding Specification
+    preview: `# ZothOS Linux v3.4.0 & ZothOS-Lite v1.3.0 — Complete Technical Grounding Specification
 SECTION 1: EXECUTIVE SUMMARY & ARCHITECTURAL IDENTITY
 SECTION 2: FOUR REALITY PILL OPERATIONAL MODES (zoth-mode gold|ghost|matrix|incognito)
 SECTION 3: 23 RESIDENT LOOPBACK DAEMONS (127.0.0.1 ENCLAVE MESH)

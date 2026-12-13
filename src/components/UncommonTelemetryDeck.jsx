@@ -227,7 +227,7 @@ export default function UncommonTelemetryDeck({ compact = false }) {
               letterSpacing: '0.01em',
             }}
           >
-            ZothOS v3.4.0 + ZothOS-Lite v1.2 · Live Braille Dither Telemetry
+            ZothOS v3.4.0 + ZothOS-Lite v1.3.0 · Live Braille Dither Telemetry
           </Typography>
         </Box>
 
@@ -420,16 +420,16 @@ export default function UncommonTelemetryDeck({ compact = false }) {
               <SplitFlapTile
                 label="FLAGSHIP WORKSTATION"
                 value="ZOTHOS v3.4.0"
-                sub="Debian 13 Trixie + KDE Plasma 6 Wayland · 83 Preloaded Sovereign Tools"
+                sub="87 Open-Access Tools (45 Workstations) · 444 Chroot CLI Binaries · 146 Security Tests"
                 dark={dark}
                 to="/download"
               />
             </Grid>
             <Grid item xs={12} sm={6}>
               <SplitFlapTile
-                label="AMNESIC LIVE USB OS"
-                value="ZOTHOS-LITE v1.2"
-                sub="Monotone #F7F7F4/#000000 · toram Zero-Trace · 56 Models (8 Providers)"
+                label="DUAL-BOOT PRIVACY OS"
+                value="ZOTHOS-LITE v1.3.0"
+                sub="Volatile RAM .zoth Rotation · 3/5-Hop Sphinx + Chaff · zoth-lite-net · 56 Models"
                 dark={dark}
                 href="https://zothos-lite.nullai.tech"
               />
@@ -463,9 +463,9 @@ export default function UncommonTelemetryDeck({ compact = false }) {
             </Grid>
             <Grid item xs={12} sm={6}>
               <SplitFlapTile
-                label="3-HOP ONION ROUTING"
-                value="ZOTHNET SPHINX"
-                sub="Metadata-Resistant 3-Hop Sphinx Mixnet · zothnet.nullai.tech"
+                label="SPHINX 1,280B MIXNET"
+                value="ZOTHNET v1.3.0"
+                sub="Multi-Circuit 3/5-Hop Sphinx · SOCKS5 Proxy · 15 MCP Tools · zothnet.nullai.tech"
                 dark={dark}
                 href="https://zothnet.nullai.tech"
               />

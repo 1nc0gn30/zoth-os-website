@@ -1,8 +1,28 @@
 {
   "schema": "zoth/tools-static/v1",
-  "generated_at": "2026-11-23T19:35:00.000Z",
-  "tool_count": 83,
+  "generated_at": "2026-12-13T00:00:00.000Z",
+  "tool_count": 87,
   "tools": [
+    {
+      "id": "zoth-memory-vault",
+      "name": "Chronicle Vault",
+      "description": "Contained Hermes + AGY conversation consolidation, friction/pattern intelligence, live continuity recall, and personal prompt playbook workstation.",
+      "category": "Memory & Brain",
+      "github": "https://github.com/1nc0gn30/zoth-memory-vault",
+      "published": true,
+      "studio_url": "https://zoth.nullai.tech/tools/zoth-memory-vault/",
+      "version": "1.0.0",
+      "pull": "zoth-memory-vault --help  # or: git clone https://github.com/1nc0gn30/zoth-memory-vault.git",
+      "execution_type": "local_cli",
+      "runtimes": [
+        "python",
+        "cli",
+        "mcp",
+        "zero-egress"
+      ],
+      "port": 8161,
+      "local_url": "http://127.0.0.1:8161"
+    },
     {
       "id": "pixel-cast",
       "name": "PixelCast",
@@ -24,15 +44,35 @@
       "local_url": "http://127.0.0.1:8148"
     },
     {
+      "id": "aether-observatory",
+      "name": "Aether Observatory",
+      "description": "Zero-egress cyber-physical telemetry command deck: 3D orbital constellation of live sockets and Zoth daemons, Braille/Bayer-8x8 HUD, WebAudio sonification with compressor limiter, SQLite flight recorder with diff/export, stdio MCP server, and local AI anomaly triage.",
+      "category": "System & Telemetry",
+      "github": "https://github.com/1nc0gn30/aether-observatory",
+      "published": true,
+      "studio_url": "https://zoth.nullai.tech/tools/aether-observatory/",
+      "version": "2.0.0",
+      "pull": "aether-observatory --help  # or: git clone https://github.com/1nc0gn30/aether-observatory.git",
+      "execution_type": "local_cli",
+      "runtimes": [
+        "node",
+        "cli",
+        "mcp",
+        "zero-egress"
+      ],
+      "port": 8160,
+      "local_url": "http://127.0.0.1:8160"
+    },
+    {
       "id": "adytum-alchemist-ai-workflow",
       "name": "Adytum Planner",
-      "description": "The 22-key hermetic planning rite. Intention, five-minute incubation, and a local-model gate.",
+      "description": "Adytum Planner — 22-Key Hermetic AI Workbench: BOTA contemplation deck, offline AI-Chemistry lessons, and negation-aware 15-rule architectural spec gatekeeper.",
       "category": "Planning",
-      "github": "https://github.com/NullAITech/adytum-alchemist-ai-workflow",
+      "github": "https://github.com/1nc0gn30/adytum-alchemist-ai-workflow",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/adytum-alchemist-ai-workflow/",
-      "version": "1.0.0",
-      "pull": "adytum-alchemist-ai-workflow --help  # or: git clone https://github.com/NullAITech/adytum-alchemist-ai-workflow.git",
+      "version": "2.4.0",
+      "pull": "adytum --help  # or: git clone https://github.com/1nc0gn30/adytum-alchemist-ai-workflow.git",
       "execution_type": "local_cli",
       "runtimes": [
         "python",
@@ -46,12 +86,12 @@
     {
       "id": "azoth-local-agent",
       "name": "AZOTH Local Archon Agent",
-      "description": "Archon Orchestrator core agent for local zero-telemetry task dispatching and subagent delegation.",
+      "description": "Hardened loopback Archon ReAct agent (:8136) with multi-engine routing, 36 MCP tools, Playwright browser sandbox, DuckyScript studio, and Python REPL.",
       "category": "Swarm & Core",
       "github": "https://github.com/NullAITech/azoth-local-agent",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/azoth-local-agent/",
-      "version": "3.0.0",
+      "version": "3.1.0",
       "pull": "azoth-local-agent --help  # or: git clone https://github.com/NullAITech/azoth-local-agent.git",
       "execution_type": "local_cli",
       "runtimes": [
@@ -151,8 +191,8 @@
       "github": "https://github.com/1nc0gn30/deepsearch-research-agent",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/deepsearch-research-agent/",
-      "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/deepsearch-research-agent.git && cd deepsearch-research-agent && python3 -m http.server 8122 --directory public",
+      "version": "2.6.0",
+      "pull": "git clone https://github.com/1nc0gn30/deepsearch-research-agent.git && cd deepsearch-research-agent && python3 server.py --host 127.0.0.1 --port 8122",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -166,7 +206,7 @@
     {
       "id": "promptmaster-studio",
       "name": "PromptMaster Studio",
-      "description": "100% in-browser prompt engineering and meta-optimization studio with real-time AST linting, multi-model rewrites (Claude, ChatGPT, Gemini), tri-model constellation brand media, and dual Stripe + Solana rails.",
+      "description": "100% in-browser prompt engineering and meta-optimization studio with real-time AST linting, multi-model rewrites (Claude, ChatGPT, Gemini), tri-model constellation brand media, and 100% free open-access execution.",
       "category": "AI & Knowledge",
       "github": "https://github.com/1nc0gn30/promptmaster-studio",
       "published": true,
@@ -186,13 +226,13 @@
     {
       "id": "hexstrike-arsenal",
       "name": "HexStrike Security Arsenal",
-      "description": "Autonomous penetration audit suite, CVE matrix inspector, and exploit payload lab.",
+      "description": "Local-first 156-tool security catalog, HTTP header & Shannon entropy auditor, loopback TCP socket probe, static repository auditor, and 8-tool JSON-RPC 2.0 MCP server.",
       "category": "Security & Recon",
-      "github": "https://github.com/NullAITech/NullAI-HexStrike-AI-Terminal",
+      "github": "https://github.com/1nc0gn30/NullAI-HexStrike-AI-Terminal",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/hexstrike-arsenal/",
-      "version": "3.1.0",
-      "pull": "hexstrike-arsenal --help  # or: git clone https://github.com/NullAITech/hexstrike-arsenal.git",
+      "version": "3.2.0",
+      "pull": "hexstrike-arsenal --help  # or: git clone https://github.com/NullAITech/NullAI-HexStrike-AI-Terminal.git",
       "execution_type": "local_cli",
       "runtimes": [
         "python",
@@ -206,18 +246,19 @@
     {
       "id": "envguard-secrets-vault",
       "name": "EnvGuard Secrets Vault",
-      "description": "Argon2id + AES-256-GCM hardware vault for zero-cloud secret storage, Shamir quorum splitting, and leak scanning.",
+      "description": "Zero-exposure .env secret scanner, PBKDF2-HMAC-SHA256 (600k) + AES-256-CTR + HMAC-SHA256 vault, GF(256) Shamir quorum, TTL rotation sentinel, and 11-tool stdio MCP server.",
       "category": "Security & Recon",
       "github": "https://github.com/1nc0gn30/envguard-secrets-vault",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/envguard-secrets-vault/",
-      "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/envguard-secrets-vault.git && cd envguard-secrets-vault && python3 -m http.server 8088 --directory public",
+      "version": "2.6.0",
+      "pull": "git clone https://github.com/1nc0gn30/envguard-secrets-vault.git && cd envguard-secrets-vault && python3 server.py",
       "execution_type": "browser",
       "runtimes": [
         "browser",
-        "webgpu",
+        "python",
         "cli",
+        "mcp",
         "zero-egress"
       ],
       "port": 8088,
@@ -226,18 +267,19 @@
     {
       "id": "jwt-inspector-guard",
       "name": "JWT Inspector Guard",
-      "description": "Zero-cloud in-browser JWT token decoder, cryptographic signature validator, HS256 dictionary cracker, DPoP proofer, and auth claim auditor.",
+      "description": "Zero-egress JWT decoder, HS256/384/512 & RS256/ES256 JWK verifier, 1,954-word HMAC dictionary cracker, RFC 9449 ECDSA P-256 DPoP studio, CVE linter, and 11-tool MCP server.",
       "category": "Security & Recon",
       "github": "https://github.com/1nc0gn30/jwt-inspector-guard",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/jwt-inspector-guard/",
       "version": "2.6.0",
-      "pull": "git clone https://github.com/1nc0gn30/jwt-inspector-guard.git && cd jwt-inspector-guard && python3 -m http.server 8124 --directory public",
+      "pull": "git clone https://github.com/1nc0gn30/jwt-inspector-guard.git && cd jwt-inspector-guard && python3 server.py",
       "execution_type": "browser",
       "runtimes": [
         "browser",
-        "webgpu",
+        "python",
         "cli",
+        "mcp",
         "zero-egress"
       ],
       "port": 8124,
@@ -306,13 +348,13 @@
     {
       "id": "aeo-graph-engine",
       "name": "AEO Graph Engine & Studio",
-      "description": "100% in-browser Answer Engine Optimization (AEO/GEO) workbench, Schema.org JSON-LD @graph generator, live semantic crawler, and MCP export with dual checkout rails.",
+      "description": "100% in-browser Answer Engine Optimization (AEO/GEO) workbench, Schema.org JSON-LD @graph generator, live semantic crawler, Schema.org vocabulary conformance checker with typo suggestions, and MCP export with 100% free open-access execution.",
       "category": "Autonomous Web",
       "github": "https://github.com/1nc0gn30/aeo-graph-engine",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/aeo-graph-engine/",
-      "version": "1.4.0",
-      "pull": "git clone https://github.com/1nc0gn30/aeo-graph-engine.git && cd aeo-graph-engine && python3 -m http.server 8127 --directory public",
+      "version": "2.2.0",
+      "pull": "git clone https://github.com/1nc0gn30/aeo-graph-engine.git && cd aeo-graph-engine && python3 server.py --port 8127",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -331,8 +373,8 @@
       "github": "https://github.com/1nc0gn30/cwv-speed-engine",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/cwv-speed-engine/",
-      "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/cwv-speed-engine.git && cd cwv-speed-engine && python3 -m http.server 8128 --directory public",
+      "version": "2.8.0",
+      "pull": "git clone https://github.com/1nc0gn30/cwv-speed-engine.git && cd cwv-speed-engine && python3 server.py --port 8128",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -364,6 +406,25 @@
       "local_url": "http://127.0.0.1:8089"
     },
     {
+      "id": "vaelor-network",
+      "name": "Vaelor Network",
+      "description": "Sovereign Layer-1 account-lattice DAG node: zero-fee Ed25519 micro-blocks, proof-of-useful-work minting, protected escrows, and merchant invoicing.",
+      "category": "Crypto & Ledger",
+      "github": "https://github.com/1nc0gn30/vaelor-network",
+      "published": true,
+      "studio_url": "https://zoth.nullai.tech/tools/vaelor-network/",
+      "version": "1.0.0",
+      "pull": "git clone https://github.com/1nc0gn30/vaelor-network.git && cd vaelor-network && node server.js",
+      "execution_type": "local_cli",
+      "runtimes": [
+        "node",
+        "cli",
+        "zero-egress"
+      ],
+      "port": 8140,
+      "local_url": "http://127.0.0.1:8140"
+    },
+    {
       "id": "subsweep-lead-scanner",
       "name": "SubSweep Lead Scanner",
       "description": "100% in-browser OSINT reconnaissance, passive DNS discovery, tech stack fingerprinting, OSINT radar brand media, and executive lead intelligence with zero cloud egress.",
@@ -386,7 +447,7 @@
     {
       "id": "omnipost-social-engine",
       "name": "OmniPost Social Engine",
-      "description": "100% in-browser social content formatting, viral thread splitter, virality scoring, MCP AI agent client hub, and procedural omni-beacon brand media with dual Stripe + Solana rails.",
+      "description": "100% in-browser social content formatting, viral thread splitter, virality scoring, MCP AI agent client hub, and procedural omni-beacon brand media with 100% free open-access execution.",
       "category": "Automation",
       "github": "https://github.com/1nc0gn30/omnipost-social-engine",
       "published": true,
@@ -406,7 +467,7 @@
     {
       "id": "cron-rhythm-studio",
       "name": "CronRhythm Studio",
-      "description": "High-precision cron AST parser, 24x7 rhythm heatmap, countdown timeline, multi-dialect transpiler across K8s, GitHub Actions, AWS EventBridge, and Systemd with procedural chronometer brand media and dual Stripe + Solana rails.",
+      "description": "High-precision cron AST parser, 24x7 rhythm heatmap, countdown timeline, multi-dialect transpiler across K8s, GitHub Actions, AWS EventBridge, and Systemd with procedural chronometer brand media and 100% free open-access execution.",
       "category": "Automation",
       "github": "https://github.com/1nc0gn30/cron-rhythm-studio",
       "published": true,
@@ -426,13 +487,13 @@
     {
       "id": "certpath-roadmap-studio",
       "name": "CertPath Roadmap Studio",
-      "description": "100% in-browser certification DAG solver, career roadmap planner, and study guide generator with 137 credentials, procedural DAG brand media, and dual Stripe + Solana rails.",
+      "description": "137-credential certification DAG solver, 8-role career roadmap planner, Monte Carlo P50/P80/P95 velocity simulator, financial ROI & skill overlap engine, and 12-tool stdlib MCP server. 100% free and open-access.",
       "category": "Automation",
       "github": "https://github.com/1nc0gn30/certpath-roadmap-studio",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/certpath-roadmap-studio/",
-      "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/certpath-roadmap-studio.git && cd certpath-roadmap-studio && python3 server.py --port 8093",
+      "version": "2.6.0",
+      "pull": "git clone https://github.com/1nc0gn30/certpath-roadmap-studio.git && cd certpath-roadmap-studio && PYTHONPATH=src python3 -m certpath_roadmap_studio.cli serve --host 127.0.0.1 --port 8093 --no-browser",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -505,23 +566,23 @@
     },
     {
       "id": "zoth-webgen",
-      "name": "Zoth QuickSite Starter",
-      "description": "Simple 3-step static template & 1-click Netlify launcher on 127.0.0.1:8092. Pick a ready-made template, preview live, and export HTML/ZIP or deploy to Netlify.",
+      "name": "Zoth Bolt (bolt.diy fork)",
+      "description": "Legacy alias of zoth-bolt — the real bolt.diy fork, Zoth edition, on 127.0.0.1:5173. Full-stack AI workbench with 19+ providers, local Ollama, CLI agents, MCP tools, and 1-click Netlify deploy.",
       "category": "Autonomous Web",
-      "github": "https://github.com/NullAITech/zoth-webgen",
+      "github": "https://github.com/1nc0gn30/bolt.diy",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/zoth-webgen/",
-      "version": "2.5.0",
-      "pull": "git clone https://github.com/NullAITech/zoth-webgen.git && cd zoth-webgen && python3 server.py --port 8092",
+      "version": "3.5.0",
+      "pull": "zoth-bolt dev  # or: cd ~/NullAITech/bolt.diy && npm run dev -- --port 5173",
       "execution_type": "local_cli",
       "runtimes": [
-        "python",
         "node",
         "cli",
         "zero-egress"
       ],
-      "port": 8092,
-      "local_url": "http://127.0.0.1:8092"
+      "port": 5173,
+      "local_url": "http://127.0.0.1:5173",
+      "alias_of": "zoth-bolt"
     },
     {
       "id": "zoth-swarm-multiplexer",
@@ -566,18 +627,18 @@
     {
       "id": "anderson-security-sentinel",
       "name": "Anderson Security Sentinel",
-      "description": "Autonomous biometric laptop perimeter defense, WiFi X-Ray RF tomography, USB tripwire guard, and thermal FLIR optics. Free to use; tips optional.",
+      "description": "Local loopback (:8103) biometric workstation perimeter daemon with OpenCV YuNet/SFace facial recognition, 802.11 Wi-Fi VRTI RF tomography, sysfs USB tripwire, BlueZ BLE proximity, SHA-256 dossiers, and a 4-tool stdio MCP server.",
       "category": "Security & OpSec",
       "github": "https://github.com/1nc0gn30/anderson-security-sentinel",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/anderson-security-sentinel/",
-      "version": "2.5.0",
-      "pull": "python3 server.py --port 8103  # or: anderson-security-sentinel --status",
-      "execution_type": "browser",
+      "version": "2.6.0",
+      "pull": "anderson-security-sentinel serve  # or: python3 server.py --host 127.0.0.1 --port 8103",
+      "execution_type": "local-daemon",
       "runtimes": [
-        "browser",
-        "webgpu",
+        "local-daemon",
         "cli",
+        "mcp",
         "zero-egress"
       ],
       "port": 8103,
@@ -586,18 +647,19 @@
     {
       "id": "badge3d-coin-generator",
       "name": "Badge3D Coin Generator",
-      "description": "100% in-browser WebGL 3D coin, medallion, and relief badge generator with real-time PBR metallic shaders, watertight STL/OBJ export, and 100% free & open-access with optional Buy Us a Coffee & Solana tip support.",
+      "description": "Zero-egress 3D WebGL coin, medallion, and relief badge workstation (:8084) with procedural PBR metallic lighting, watertight 2-manifold Python STL/OBJ/GLB exports, Marlin G-code slicer, and 9 stdio MCP tools. 100% free & open-access.",
       "category": "Media & 3D",
       "github": "https://github.com/1nc0gn30/badge3d-coin-generator",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/badge3d-coin-generator/",
-      "version": "2.5.0",
-      "pull": "python3 server.py --port 8084  # or: badge3d --status",
-      "execution_type": "browser",
+      "version": "2.6.0",
+      "pull": "python3 server.py --host 127.0.0.1 --port 8084  # or: badge3d --status",
+      "execution_type": "hybrid",
       "runtimes": [
         "browser",
         "webgpu",
         "cli",
+        "mcp",
         "zero-egress"
       ],
       "port": 8084,
@@ -646,38 +708,39 @@
     {
       "id": "agent-egress-sentinel",
       "name": "Agent Egress Sentinel",
-      "description": "Autonomous zero-dependency network interceptor, TLS SNI sniffer, kinetic egress radar, and kernel quarantine. Free to use; tips optional.",
+      "description": "Zero-dependency Python userspace HTTP/HTTPS egress proxy (:8195), pre-relay TLS ClientHello SNI inspector, SSRF/private-net guard, stdio MCP server, and live domain radar (:8095). 100% free & open access.",
       "category": "Security & Network",
       "github": "https://github.com/1nc0gn30/agent-egress-sentinel",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/agent-egress-sentinel/",
-      "version": "2.5.0",
-      "pull": "python3 server.py --web-port 8095 --proxy-port 8195  # or: agent-egress --status",
-      "execution_type": "browser",
+      "version": "2.6.0",
+      "pull": "agent-egress-sentinel serve --web-port 8095 --proxy-port 8195  # or: agent-egress-sentinel --status",
+      "execution_type": "local-daemon",
       "runtimes": [
-        "browser",
-        "webgpu",
+        "local-daemon",
         "cli",
+        "mcp",
         "zero-egress"
       ],
       "port": 8095,
+      "proxy_port": 8195,
       "local_url": "http://127.0.0.1:8095"
     },
     {
       "id": "agent-mock-twin",
       "name": "Agent Mock Twin",
-      "description": "Autonomous offline API mock server & deterministic replay twin for AI agents ($0 token spend in CI/CD) with OpenAPI/HAR ingestion, Python standard library backend, and 100% free open access.",
+      "description": "Autonomous offline API mock server & deterministic replay twin (127.0.0.1:8097) for AI agents ($0 token spend in CI/CD) with HAR 1.2 / OpenAPI 3.0 {param} template matching, SQLite WAL storage, live chaos controls, and 4-tool stdio MCP.",
       "category": "Simulation & Testing",
       "github": "https://github.com/1nc0gn30/agent-mock-twin",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/agent-mock-twin/",
-      "version": "2.5.0",
-      "pull": "python3 server.py --port 8097  # or: agent-mock --status",
-      "execution_type": "browser",
+      "version": "2.6.0",
+      "pull": "agent-mock-twin serve --host 127.0.0.1 --port 8097  # or: agent-mock-twin --status",
+      "execution_type": "local-daemon",
       "runtimes": [
-        "browser",
-        "webgpu",
+        "local-daemon",
         "cli",
+        "mcp",
         "zero-egress"
       ],
       "port": 8097,
@@ -686,18 +749,18 @@
     {
       "id": "agent-prompt-firewall",
       "name": "Agent Prompt Firewall",
-      "description": "Autonomous inline prompt injection defense, PII redactor, and threat radar for AI agents ($0 token leak) with real-time SSE stream, AST de-obfuscation, and 100% free open access.",
+      "description": "Zero-dependency Python 3.10+ inline LLM security proxy (:8198), prompt-injection detector with multi-layer de-obfuscation, pre-storage PII/secret redactor, SHA-256 hash-chained SQLite WAL audit ledger, live SSE radar (:8098), and 4-tool stdio MCP server.",
       "category": "Security & Network",
       "github": "https://github.com/1nc0gn30/agent-prompt-firewall",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/agent-prompt-firewall/",
-      "version": "2.5.0",
-      "pull": "python3 server.py --web-port 8098 --proxy-port 8198  # or: agent-firewall --status",
-      "execution_type": "browser",
+      "version": "2.6.0",
+      "pull": "agent-prompt-firewall serve --host 127.0.0.1 --web-port 8098 --proxy-port 8198  # or: agent-prompt-firewall --status",
+      "execution_type": "local-daemon",
       "runtimes": [
-        "browser",
-        "webgpu",
+        "local-daemon",
         "cli",
+        "mcp",
         "zero-egress"
       ],
       "port": 8098,
@@ -726,18 +789,18 @@
     {
       "id": "agent-flight-recorder",
       "name": "Agent Flight Recorder",
-      "description": "Black box flight recorder & time-scrubbing telemetry forensics hub for AI agents with synchronized terminal stream, egress graph, memory engrams, and 100% free open access.",
+      "description": "Local Python 3.10+ daemon (127.0.0.1:8104) recording agent execution into WAL-mode SQLite with an append-only SHA-256 hash chain, live SSE time-scrubbing cockpit, 4-tool stdio MCP server, and XSS-safe HTML/JSON/CSV/Markdown exports. Free and open source.",
       "category": "Forensics & Telemetry",
       "github": "https://github.com/1nc0gn30/agent-flight-recorder",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/agent-flight-recorder/",
-      "version": "2.5.0",
-      "pull": "python3 server.py --port 8104  # or: agent-flight --status",
-      "execution_type": "browser",
+      "version": "2.6.0",
+      "pull": "git clone https://github.com/1nc0gn30/agent-flight-recorder.git && cd agent-flight-recorder && python3 server.py --port 8104  # or: agent-flight-recorder serve",
+      "execution_type": "local-daemon",
       "runtimes": [
-        "browser",
-        "webgpu",
+        "local-daemon",
         "cli",
+        "mcp",
         "zero-egress"
       ],
       "port": 8104,
@@ -746,19 +809,18 @@
     {
       "id": "agent-capsule-jail",
       "name": "Agent Capsule Jail",
-      "description": "Autonomous kernel enclave sandbox, resource quota manager, and secret stripping engine with dual Stripe + Solana rails.",
+      "description": "Local Python daemon (127.0.0.1:8105) that runs agent commands inside a Linux bubblewrap namespace jail with timeout, memory and process caps, a secret-stripped environment, filesystem diffs, and a SHA-256 receipt per run. Free and open source.",
       "category": "Security & Enclave",
       "github": "https://github.com/1nc0gn30/agent-capsule-jail",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/agent-capsule-jail/",
-      "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/agent-capsule-jail.git && cd agent-capsule-jail && python3 server.py --port 8105  # or: agent-capsule --status",
-      "execution_type": "browser",
+      "version": "2.6.0",
+      "pull": "git clone https://github.com/1nc0gn30/agent-capsule-jail.git && cd agent-capsule-jail && python3 server.py --port 8105  # or: agent-capsule-jail serve",
+      "execution_type": "local-daemon",
       "runtimes": [
-        "browser",
-        "webgpu",
+        "local-daemon",
         "cli",
-        "zero-egress"
+        "mcp"
       ],
       "port": 8105,
       "local_url": "http://127.0.0.1:8105"
@@ -766,19 +828,18 @@
     {
       "id": "agent-policy-auditor",
       "name": "Agent Policy Auditor",
-      "description": "Autonomous capability leaser, permission broker, and OWASP LLM manifest security auditor with dual Stripe + Solana rails.",
+      "description": "Local Python daemon (127.0.0.1:8106) and 4-tool stdio MCP server issuing HMAC-SHA256 signed time-bound capability leases (FS_READ, FS_WRITE, NET_EGRESS, SHELL_EXEC, TOKEN_BUDGET), enforcing path-traversal & USD quota guards, and auditing manifests against OWASP LLM Top 10 & NIST AI RMF.",
       "category": "Security & Enclave",
       "github": "https://github.com/1nc0gn30/agent-policy-auditor",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/agent-policy-auditor/",
-      "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/agent-policy-auditor.git && cd agent-policy-auditor && python3 server.py --port 8106  # or: agent-policy status",
-      "execution_type": "browser",
+      "version": "2.6.0",
+      "pull": "git clone https://github.com/1nc0gn30/agent-policy-auditor.git && cd agent-policy-auditor && python3 server.py --port 8106  # or: agent-policy-auditor serve",
+      "execution_type": "local-daemon",
       "runtimes": [
-        "browser",
-        "webgpu",
+        "local-daemon",
         "cli",
-        "zero-egress"
+        "mcp"
       ],
       "port": 8106,
       "local_url": "http://127.0.0.1:8106"
@@ -786,19 +847,19 @@
     {
       "id": "etsy-pod-forge",
       "name": "Etsy POD Forge",
-      "description": "Autonomous 300 DPI canvas generator, photorealistic mockup engine, and Etsy SEO listing synthesizer. Free to use; tips optional.",
+      "description": "Local 300-DPI Print-on-Demand canvas generator across 5 cadres, 1400px lifestyle mockup engine, 140-char & 13-tag Etsy SEO auditor, 0%/12%/15% Offsite Ads margin math, 53-recipe prompt vault, and 6 stdio MCP tools.",
       "category": "Commerce & POD",
       "github": "https://github.com/1nc0gn30/etsy-pod-forge",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/etsy-pod-forge/",
-      "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/etsy-pod-forge.git && cd etsy-pod-forge && python3 server.py --port 8107  # or: etsy-pod-forge status",
+      "version": "2.6.0",
+      "pull": "git clone https://github.com/1nc0gn30/etsy-pod-forge.git && cd etsy-pod-forge && python3 server.py --port 8107  # or: etsy-pod-forge serve --port 8107",
       "execution_type": "browser",
       "runtimes": [
+        "local-daemon",
         "browser",
-        "webgpu",
         "cli",
-        "zero-egress"
+        "mcp"
       ],
       "port": 8107,
       "local_url": "http://127.0.0.1:8107"
@@ -806,13 +867,13 @@
     {
       "id": "etsy-connector",
       "name": "Etsy Connector",
-      "description": "Etsy Open API v3 & Antigravity MCP bridge with 13-tag SEO auditor, fee/profit calculator, and Printify payload generator.",
+      "description": "Etsy Open API v3 & Antigravity MCP bridge with 13-tag SEO auditor, 0%/12%/15% Offsite Ads fee/break-even engine, Printify & Gelato POD payload builders, and 8 stdio MCP tools.",
       "category": "Commerce & MCP",
       "github": "https://github.com/1nc0gn30/etsy-connector",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/etsy-connector/",
-      "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/etsy-connector.git && cd etsy-connector && python3 server.py --port 8108  # or: etsy-connector --status",
+      "version": "2.6.0",
+      "pull": "git clone https://github.com/1nc0gn30/etsy-connector.git && cd etsy-connector && python3 server.py --host 127.0.0.1 --port 8108  # or: etsy-connector --status",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -846,18 +907,18 @@
     {
       "id": "agent-budget-sentinel",
       "name": "Agent Budget Sentinel",
-      "description": "Autonomous zero-dependency spending guardrail, real-time token cost circuit breaker, and runaway loop interceptor.",
+      "description": "Zero-dependency Python spending guardrail, SSRF-hardened inline proxy (:8111), cl100k_base BPE cost circuit breaker, SQLite ledger (:8110), and stdio MCP server.",
       "category": "Security & Network",
       "github": "https://github.com/1nc0gn30/agent-budget-sentinel",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/agent-budget-sentinel/",
-      "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/agent-budget-sentinel.git && cd agent-budget-sentinel && python3 server.py --web-port 8110 --proxy-port 8111  # or: agent-budget status",
-      "execution_type": "browser",
+      "version": "2.6.0",
+      "pull": "git clone https://github.com/1nc0gn30/agent-budget-sentinel.git && cd agent-budget-sentinel && python3 server.py --web-port 8110 --proxy-port 8111  # or: agent-budget --status",
+      "execution_type": "hybrid",
       "runtimes": [
-        "browser",
-        "webgpu",
+        "python",
         "cli",
+        "mcp",
         "zero-egress"
       ],
       "port": 8110,
@@ -866,19 +927,18 @@
     {
       "id": "agent-gods-eye",
       "name": "Agent God's Eye",
-      "description": "Autonomous zero-dependency Shodan OSINT tactical radar, 3D kinetic planetary attack surface reconnaissance, and threat scoring.",
+      "description": "Local Python 3.10+ Shodan OSINT tactical radar daemon (127.0.0.1:8112) with dual-theme 3D planetary globe, strict SSRF/IP validation, RFC 5737 offline demo mode, live SSE feed, JSON/CSV exports, live TUI, and 4-tool stdio MCP server.",
       "category": "Security & Recon",
       "github": "https://github.com/1nc0gn30/agent-gods-eye",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/agent-gods-eye/",
-      "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/agent-gods-eye.git && cd agent-gods-eye && python3 server.py --port 8112  # or: agent-gods-eye status",
-      "execution_type": "browser",
+      "version": "2.6.0",
+      "pull": "git clone https://github.com/1nc0gn30/agent-gods-eye.git && cd agent-gods-eye && python3 server.py --port 8112  # or: agent-gods-eye serve",
+      "execution_type": "local-daemon",
       "runtimes": [
-        "browser",
-        "webgpu",
+        "local-daemon",
         "cli",
-        "zero-egress"
+        "mcp"
       ],
       "port": 8112,
       "local_url": "http://127.0.0.1:8112"
@@ -926,13 +986,13 @@
     {
       "id": "gelato-connector",
       "name": "Gelato Connector",
-      "description": "Autonomous zero-dependency Gelato Open API v2 connector, localized 32-country print routing optimizer, multi-currency margin engine, and Antigravity MCP suite.",
+      "description": "Zero-dependency Gelato Product v3 & Order v4 API connector, 10 Bundled Local Hubs print router, FX-safe multi-currency margin engine, 300-DPI bleed auditor, and 6-tool Antigravity MCP suite.",
       "category": "Commerce & MCP",
       "github": "https://github.com/1nc0gn30/gelato-connector",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/gelato-connector/",
-      "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/gelato-connector.git && cd gelato-connector && python3 server.py --port 8116  # or: gelato-connector status",
+      "version": "2.6.0",
+      "pull": "git clone https://github.com/1nc0gn30/gelato-connector.git && cd gelato-connector && python3 server.py --host 127.0.0.1 --port 8116  # or: gelato-connector status",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -946,18 +1006,18 @@
     {
       "id": "agent-voice-call",
       "name": "Agent Voice Call",
-      "description": "Autonomous sovereign real-time voice cockpit, live audio WebSocket streaming, multi-persona voice synthesizer, and zero-telemetry call protocol.",
+      "description": "Zero-dependency Python 3.9+ local-first voice calling daemon (:8114) with Kokoro/Piper/espeak-ng TTS, 6 personas, local Ollama dialogue, 0600 persisted debriefs, and 4-tool stdio MCP.",
       "category": "Voice & Real-Time",
       "github": "https://github.com/1nc0gn30/agent-voice-call",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/agent-voice-call/",
-      "version": "2.5.0",
+      "version": "2.6.0",
       "pull": "git clone https://github.com/1nc0gn30/agent-voice-call.git && cd agent-voice-call && python3 server.py --port 8114  # or: agent-voice-call status",
-      "execution_type": "browser",
+      "execution_type": "local-daemon",
       "runtimes": [
-        "browser",
-        "webgpu",
+        "local-daemon",
         "cli",
+        "mcp-stdio",
         "zero-egress"
       ],
       "port": 8114,
@@ -991,7 +1051,7 @@
       "github": "https://github.com/1nc0gn30/digital-asset-forge",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/digital-asset-forge/",
-      "version": "2.5.0",
+      "version": "2.6.0",
       "pull": "git clone https://github.com/1nc0gn30/digital-asset-forge.git && cd digital-asset-forge && python3 server.py --port 8118  # or: digital-asset-forge status",
       "execution_type": "browser",
       "runtimes": [
@@ -1046,17 +1106,19 @@
     {
       "id": "audiocipher-stego-engine",
       "name": "AudioCipher Stego Studio",
-      "description": "100% in-browser acoustic cryptography, PCM audio LSB steganography, DTMF Goertzel decoder, ITU Morse synthesizer, and ultrasonic BFSK air-gap modem.",
+      "description": "Hybrid loopback (:8096) & zero-egress browser studio for v2 key-separated acoustic cryptography, 16-bit PCM WAV LSB steganography, forensic steganalysis, DTMF Goertzel decoder, ITU Morse synthesizer, and BFSK air-gap modem.",
       "category": "Security & OpSec",
       "github": "https://github.com/1nc0gn30/audiocipher-stego-engine",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/audiocipher-stego-engine/",
-      "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/audiocipher-stego-engine.git && cd audiocipher-stego-engine && python3 -m audiocipher_stego_engine.cli serve --port 8096  # or: audiocipher-stego-engine --status",
-      "execution_type": "browser",
+      "version": "2.6.0",
+      "pull": "audiocipher-stego-engine serve --port 8096",
+      "execution_type": "hybrid",
       "runtimes": [
+        "hybrid",
+        "local-daemon",
         "browser",
-        "webgpu",
+        "mcp",
         "cli",
         "zero-egress"
       ],
@@ -1066,13 +1128,13 @@
     {
       "id": "cyber-turtle-studio",
       "name": "Cyber Turtle Studio",
-      "description": "100% in-browser L-System fractal synthesizer, turtle geometry studio, and physical CNC pen-plotter G-Code and SVG vector exporter. Free to use; tips optional.",
+      "description": "Zero-egress L-System fractal synthesizer (28 presets), bounded Logo DSL interpreter, Truchet/BFS Maze generator, 2-Opt TSP air-travel optimizer, and CNC G-Code / SVG / 2x4 Braille workstation on :8129 with 9 MCP tools.",
       "category": "Media & 3D",
       "github": "https://github.com/1nc0gn30/cyber-turtle-studio",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/cyber-turtle-studio/",
-      "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/cyber-turtle-studio.git && cd cyber-turtle-studio && python3 -m cyber_turtle_studio.cli serve --port 8129  # or: cyber-turtle-studio --status",
+      "version": "2.6.0",
+      "pull": "git clone https://github.com/1nc0gn30/cyber-turtle-studio.git && cd cyber-turtle-studio && python3 server.py --port 8129  # or: cyber-turtle-studio --status",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -1086,13 +1148,13 @@
     {
       "id": "datamosh-glitch-studio",
       "name": "Datamosh Glitch Studio",
-      "description": "100% in-browser parametric video datamosh synthesizer, H.264 I-frame drop corruption, CRT scanlines, procedural cassette brand media, and live camera mosh buffer with zero paywalls.",
+      "description": "Zero-egress datamosh workstation for luminance pixel sorting, header-safe JPEG byte-bending, true 8-bitplane slicing, Sierpinski XOR fractals, optical-flow motion vectors, and PNG/WebP/WebM/JSON export on :8081 with 10 MCP tools.",
       "category": "Media & 3D",
       "github": "https://github.com/1nc0gn30/datamosh-glitch-studio",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/datamosh-glitch-studio/",
-      "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/datamosh-glitch-studio.git && cd datamosh-glitch-studio && python3 -m datamosh_glitch_studio.cli serve --port 8081  # or: datamosh-glitch-studio --status",
+      "version": "2.6.0",
+      "pull": "git clone https://github.com/1nc0gn30/datamosh-glitch-studio.git && cd datamosh-glitch-studio && python3 server.py --port 8081  # or: datamosh-glitch-studio --status",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -1126,7 +1188,7 @@
     {
       "id": "ufo-sacred-geometry",
       "name": "UFO Sacred Geometry Studio",
-      "description": "100% in-browser sacred geometry synthesizer, crop circle agro-glyph CAD generator, procedural Metatron brand media, and AutoCAD DXF, Wavefront OBJ, and vector SVG exporter with dual Stripe + Solana rails.",
+      "description": "100% in-browser sacred geometry synthesizer, crop circle agro-glyph CAD generator, procedural Metatron brand media, and AutoCAD DXF, Wavefront OBJ, and vector SVG exporter with 100% free open-access execution.",
       "category": "Media & 3D",
       "github": "https://github.com/1nc0gn30/ufo-sacred-geometry",
       "published": true,
@@ -1146,19 +1208,20 @@
     {
       "id": "likeness-desk",
       "name": "Likeness Desk (AI Video Double)",
-      "description": "Local video double on GPU; Chatterbox Turbo voice cloning and Wav2Lip photorealistic mouth animation on Quadro P1000 with zero cloud leakage.",
+      "description": "Local GPU AI video double combining Chatterbox Turbo 24kHz CPU voice cloning (:9396), Wav2Lip CUDA lip-sync (:9397), interactive mouth ROI calibration, and a 4-tool stdio MCP server — optional xAI chat only when XAI_API_KEY is set.",
       "category": "Voice & Real-Time",
       "github": "https://github.com/1nc0gn30/likeness-desk",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/likeness-desk/",
-      "version": "2.5.0",
-      "pull": "cd ~/NullAITech/likeness-desk && node server.js  # or: likeness-desk --status",
+      "version": "2.6.0",
+      "pull": "git clone https://github.com/1nc0gn30/likeness-desk.git && cd likeness-desk && LIKENESS_LAZY_GPU=1 node server.js  # or: likeness-desk --status",
       "execution_type": "local_cli",
       "runtimes": [
         "python",
         "node",
         "cli",
-        "zero-egress"
+        "mcp",
+        "local-gpu"
       ],
       "port": 9395,
       "local_url": "http://127.0.0.1:9395"
@@ -1166,7 +1229,7 @@
     {
       "id": "osint-scout-skill",
       "name": "Domain Intel OSINT Scout",
-      "description": "100% in-browser passive domain intelligence & attack surface reconnaissance engine auditing Certificate Transparency logs, DoH DNS records, and SPF/DMARC posture \u2014 free to use; optional tips welcome.",
+      "description": "100% in-browser passive domain intelligence & attack surface reconnaissance engine auditing Certificate Transparency logs, DoH DNS records, and SPF/DMARC posture — free to use; optional tips welcome.",
       "category": "Security & Recon",
       "github": "https://github.com/NullAITech/osint-scout-skill",
       "published": true,
@@ -1206,9 +1269,9 @@
     {
       "id": "zoth-bolt",
       "name": "Zoth Bolt",
-      "description": "Flagship Sovereign Full-Stack AI Web & Motion Architect (Zoth Bolt / bolt.diy) on 127.0.0.1:5173. Supports 19+ AI providers, local Ollama & CLI agents (AGY, Hermes, Grok, Claude, OpenCode, Cline, Aider), 6 Motion Edit templates, 200k+ SVG & Pixel Art icons, TUI (`zoth-bolt-tui`), and Electron Desktop app (`zoth-bolt desktop`).",
+      "description": "Flagship Sovereign Full-Stack AI Web & Motion Architect (Zoth Bolt / bolt.diy) on 127.0.0.1:5173. Supports 19+ AI providers, local Ollama & CLI agents (AGY, Hermes, Grok, Claude, OpenCode, Cline, Aider), 6 Motion Edit templates, 200k+ SVG & Pixel Art icons, TUI (zoth-bolt-tui), and Electron Desktop app (zoth-bolt desktop).",
       "category": "Autonomous Web",
-      "github": "https://github.com/1nc0gn30/zoth-webgen",
+      "github": "https://github.com/1nc0gn30/bolt.diy",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/zoth-bolt/",
       "version": "3.5.0",
@@ -1226,7 +1289,7 @@
     {
       "id": "zoth-civilization",
       "name": "Zoth Civilization v3.0",
-      "description": "Autonomous 23-agent Pantheon society simulation on the Sphere of Zoth Prime. Features Imperator Quests (Ranks I\u2013V), 4 Planetary Decrees, the zero-leak 22-Key Sanctuary, and lightweight BYOK reasoning via DeepSeek Flash through Hermes Agent (Nous Research).",
+      "description": "Autonomous 23-agent Pantheon society simulation on the Sphere of Zoth Prime. Features Imperator Quests (Ranks I–V), 4 Planetary Decrees, the zero-leak 22-Key Sanctuary, and lightweight BYOK reasoning via DeepSeek Flash through Hermes Agent (Nous Research).",
       "category": "Swarm & Core",
       "github": "https://github.com/1nc0gn30/zoth-civilization",
       "live_url": "https://zoth-civilization.netlify.app",
@@ -1287,13 +1350,13 @@
     {
       "id": "ghidra-mcp-bridge",
       "name": "GhidraMCP Binary Reverse Engineering Bridge",
-      "description": "LaurieWired Ghidra Model Context Protocol bridge for autonomous binary decompilation, AST method analysis, and project variable annotation.",
+      "description": "Local Model Context Protocol (MCP 2024-11-05) binary reverse engineering bridge inspired by LaurieWired/GhidraMCP. Parses ELF/PE/Mach-O/WASM headers and per-section Shannon entropy, reads hex dumps, disassembles and decompiles functions, and exposes 8 JSON-RPC 2.0 MCP tools.",
       "category": "Security & Enclave",
-      "github": "https://github.com/LaurieWired/GhidraMCP",
+      "github": "https://github.com/1nc0gn30/ghidra-mcp-bridge",
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/ghidra-mcp-bridge/",
-      "version": "3.5.0",
-      "pull": "cd ~/NullAITech/ghidra-mcp-bridge && python3 server.py --port 8131  # or: ghidra-bridge decompile zoth-vault-daemon main",
+      "version": "3.6.0",
+      "pull": "ghidra-mcp-bridge serve --host 127.0.0.1 --port 8131  # or: ghidra-mcp-bridge sections /bin/echo",
       "execution_type": "local_cli",
       "runtimes": [
         "python",
@@ -1407,7 +1470,7 @@
     {
       "id": "zela-glasses-guide",
       "name": "Zela Glasses Guide",
-      "description": "Sovereign wearable AI mission coach for Ray-Ban Meta smart glasses over Tailscale \u2014 full-duplex WebSocket guide stream, Moondream vision, AGY coaching, and Kokoro TTS via zoth-relay-mobile.",
+      "description": "Sovereign wearable AI mission coach for Ray-Ban Meta smart glasses over Tailscale — full-duplex WebSocket guide stream, Moondream vision, AGY coaching, and Kokoro TTS via zoth-relay-mobile.",
       "category": "Swarm & Core",
       "github": "https://github.com/1nc0gn30/zela-glasses-guide",
       "published": true,
@@ -1427,7 +1490,7 @@
     {
       "id": "zoth-bot",
       "name": "Zoth Bot Desktop Companion",
-      "description": "Local-first always-on 3D WebGL desk companion for Zoth OS \u2014 multi-harness neural engine (Grok/Hermes/Ollama), Security Ring authority, MCP hub, summoned with Ctrl+Shift+Space.",
+      "description": "Local-first always-on 3D WebGL desk companion for Zoth OS — multi-harness neural engine (Grok/Hermes/Ollama), Security Ring authority, MCP hub, summoned with Ctrl+Shift+Space.",
       "category": "Swarm & Core",
       "github": "https://github.com/1nc0gn30/zoth-bot",
       "published": true,
@@ -1467,7 +1530,7 @@
     {
       "id": "zoth-scene-foundry",
       "name": "Zoth Scene Foundry",
-      "description": "Procedural ZothOS-style ASCII + pixel-art scene engine \u2014 1000 deterministic scenes with Bayer dither, tube palettes, and three.js AsciiEffect stage on :8823.",
+      "description": "Procedural ZothOS-style ASCII + pixel-art scene engine — 1000 deterministic scenes with Bayer dither, tube palettes, and three.js AsciiEffect stage on :8823.",
       "category": "Media & 3D",
       "github": "https://github.com/1nc0gn30/zoth-scene-foundry",
       "published": true,
@@ -1507,7 +1570,7 @@
     {
       "id": "zothos-lite",
       "name": "ZothOS-Lite v1.2 (Amnesic Monotone OS)",
-      "description": "Tails-style Amnesic Monotone Security & AI OS (#F7F7F4 / #000000 \u00b7 Debian 13 Live \u00b7 toram noswap) supporting 56 curated AI models across 8 providers, interactive onboarding, ZothNet P2P mesh, external USB/cloud persistence, and lightweight media/dev tools on :8145.",
+      "description": "Tails-style Amnesic Monotone Security & AI OS (#F7F7F4 / #000000 · Debian 13 Live · toram noswap) supporting 56 curated AI models across 8 providers, interactive onboarding, ZothNet P2P mesh, external USB/cloud persistence, and lightweight media/dev tools on :8145.",
       "category": "Hardware & OS",
       "github": "https://github.com/1nc0gn30/zothos-lite",
       "published": true,
@@ -1572,7 +1635,7 @@
       "description": "Sovereign Second Brain vault explorer, 5 Ecosystem Pillars, 7-APK Master Roadmap, and 78-tool verification matrix with live screenrecordings on :8151.",
       "category": "Swarm & Core",
       "github": "https://github.com/1nc0gn30/zoth-obsidian-tracker",
-      "live_url": "https://zs-obsidian-tracker.nullai.tech",
+      "live_url": null,
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/zoth-obsidian-tracker/",
       "version": "1.2.0",
@@ -1608,46 +1671,6 @@
       "local_url": "http://127.0.0.1:8152"
     },
     {
-      "id": "aether-observatory",
-      "name": "Aether Observatory",
-      "description": "Sovereign cyber-physical telemetry command deck: 60fps 3D orbital constellation of every live port, daemon, thermal zone and repo, Braille/Bayer-8x8 dither HUD, procedural WebAudio sonification, and a SQLite flight recorder with a diff scrubber.",
-      "category": "System & Telemetry",
-      "github": "https://github.com/1nc0gn30/aether-observatory",
-      "published": true,
-      "studio_url": "https://zoth.nullai.tech/tools/aether-observatory/",
-      "version": "1.0.0",
-      "pull": "aether-observatory --help  # or: git clone https://github.com/1nc0gn30/aether-observatory.git",
-      "execution_type": "local_cli",
-      "runtimes": [
-        "python",
-        "node",
-        "cli",
-        "zero-egress"
-      ],
-      "port": 8160,
-      "local_url": "http://127.0.0.1:8160"
-    },
-    {
-      "id": "zoth-memory-vault",
-      "name": "Chronicle Vault",
-      "description": "Contained Hermes + AGY conversation consolidation, friction/pattern intelligence, live continuity recall, and personal prompt playbook workstation.",
-      "category": "Memory & Brain",
-      "github": "https://github.com/1nc0gn30/zoth-memory-vault",
-      "published": true,
-      "studio_url": "https://zoth.nullai.tech/tools/zoth-memory-vault/",
-      "version": "1.0.0",
-      "pull": "zoth-memory-vault --help  # or: git clone https://github.com/1nc0gn30/zoth-memory-vault.git",
-      "execution_type": "local_cli",
-      "runtimes": [
-        "python",
-        "cli",
-        "mcp",
-        "zero-egress"
-      ],
-      "port": 8161,
-      "local_url": "http://127.0.0.1:8161"
-    },
-    {
       "id": "zoth-egregore",
       "name": "Zoth Egregore",
       "description": "Zero-dependency OpenAI-compatible collective-intelligence inference proxy (:8147) orchestrating 3,456 co-prime cognitive lenses over DeepSeek-Flash & Nous Research Hermes Agent with Beta-posterior Adaptive-Consistency stopping.",
@@ -1667,6 +1690,68 @@
       ],
       "port": 8147,
       "local_url": "http://127.0.0.1:8147"
+    },
+    {
+      "id": "zoth-bot-os",
+      "name": "Zoth Bot OS",
+      "description": "Mobile-first PWA, Android APK v2.1.0 (code 13), and desktop Command Deck (:8190) unifying Hermes, Antigravity (AGY), Multi-Engine Split Compare, Live SVG Telemetry Sparklines, Project Bots, Zoth Bolt, Chronicle Vault, Social Playbooks, and Netlify Cove over local loopback and Tailscale HTTPS.",
+      "category": "Swarm & Core",
+      "github": "https://github.com/1nc0gn30/zoth-bot-os",
+      "published": true,
+      "studio_url": "https://zoth.nullai.tech/tools/zoth-bot-os/",
+      "version": "2.1.0",
+      "pull": "zoth-bot-os --help  # or: git clone https://github.com/1nc0gn30/zoth-bot-os.git",
+      "execution_type": "local_cli",
+      "runtimes": [
+        "python",
+        "cli",
+        "pwa",
+        "sse",
+        "zero-egress"
+      ],
+      "port": 8190,
+      "local_url": "http://127.0.0.1:8190"
+    },
+    {
+      "id": "zoth-autobot",
+      "name": "Zoth AutoBot",
+      "description": "Context-window Autonomous Bot Governor (:8192) monitoring Antigravity (AGY), multi-profile Hermes & Meta Muse Code sessions with 134× incremental tail parsing, <8ms warm scans, 5-axis Shannon focus, rolling compaction burn sparklines, 1-click sanitized Context Handoff Briefs, trajectory replay, 5%–95% tipping-curve sweep, transition alerts SSE, pinned-IP TOCTOU-free signed webhooks, multi-host Tailscale peer fleet aggregation, Prometheus /metrics, portable backup/restore, CLI --table/watch/brief/peers, Chronicle Vault continuity, 9-scenario proofs, and 15 stdio MCP tools.",
+      "category": "Swarm & Core",
+      "github": "https://github.com/1nc0gn30/zoth-autobot",
+      "published": true,
+      "studio_url": "https://zoth.nullai.tech/tools/zoth-autobot/",
+      "version": "3.3.0",
+      "pull": "zoth-autobot --help  # or: git clone https://github.com/1nc0gn30/zoth-autobot.git",
+      "execution_type": "local_cli",
+      "runtimes": [
+        "python",
+        "cli",
+        "mcp",
+        "sse",
+        "zero-egress"
+      ],
+      "port": 8192,
+      "local_url": "http://127.0.0.1:8192"
+    },
+    {
+      "id": "zoth-comfy-foundry",
+      "name": "Zoth Comfy Cloud Foundry",
+      "description": "Zero-dependency Python CLI & workflow library connecting Zoth web projects to Comfy Cloud and Partner Nodes (FLUX.2 Pro, FLUX.1 Kontext, Partner Video Loops) for hero specimens, packshots, and batch SKU renders with zero local GPU VRAM required.",
+      "category": "Media & 3D",
+      "github": "https://github.com/1nc0gn30/zoth-comfy-foundry",
+      "published": true,
+      "studio_url": "https://zoth.nullai.tech/tools/zoth-comfy-foundry/",
+      "version": "1.2.0",
+      "pull": "zoth-comfy --help  # or: git clone https://github.com/1nc0gn30/zoth-comfy-foundry.git",
+      "execution_type": "local_cli",
+      "runtimes": [
+        "python",
+        "cli",
+        "comfy-cloud",
+        "flux"
+      ],
+      "port": null,
+      "local_url": null
     }
   ]
 }

@@ -106,7 +106,7 @@ export default function HomePage() {
                   }}
                 />
                 <Chip
-                  label="83 SOVEREIGN TOOLS (56 WEB/WEBGPU + 27 CLI • 82 REPOS)"
+                  label="87 OPEN-ACCESS TOOLS (43 WEB/WEBGPU + 44 CLI/DAEMON • 45 WORKSTATIONS)"
                   size="small"
                   sx={{
                     height: 'auto',
@@ -121,7 +121,7 @@ export default function HomePage() {
                   }}
                 />
                 <Chip
-                  label="ZOTHOS-LITE v1.2 • TORAM LIVE USB • 56 MODELS • SPHINX MIXNET"
+                  label="444 CHROOT CLI BINARIES • 146 SECURITY TESTS • ZOTHOS-LITE v1.3.0"
                   size="small"
                   sx={{
                     height: 'auto',
@@ -168,7 +168,7 @@ export default function HomePage() {
                   mb: 3.2,
                 }}
               >
-                <strong>ZothOS v3.4.0</strong> transforms Debian 13 (Trixie) + KDE Plasma 6 Wayland into a permission-ringed AI workstation shipping <strong>23+ loopback daemons</strong> (Sovereign Agent Bridge <code>:8102</code>, STDP Neuro-Memory <code>:8094</code>, Vaēlor L1 <code>:8140</code>), the <strong>Hermes-Zoth</strong> orchestrator, and <strong>83 preloaded sovereign tools</strong> (56 Web/WebGPU + 27 CLI across 82 public GitHub repos). Need zero-trace field mobility? Boot <strong>ZothOS-Lite v1.2</strong> completely in RAM (<code>toram</code>) with 56 curated models across 8 providers and ZothNet&apos;s 3-hop Sphinx mixnet.
+                <strong>ZothOS v3.4.0</strong> (<code>zothos-3.4-amd64.iso</code>) transforms Debian 13 (Trixie) + KDE Plasma 6 Wayland into a permission-ringed AI workstation shipping <strong>87 open-access tools</strong> (43 in-browser/WebGPU + 44 CLI/daemon/hybrid across 45 workstations), <strong>444 prebuilt chroot CLI binaries</strong> (<code>non_exec=0</code>), and <strong>146 automated hygiene/security tests</strong> (Gitleaks 0 leaks) alongside <code>zoth-vps v2.6</code>, <code>zoth-disk-guard</code>, <code>zoth-sandbox</code>, <code>zothnet-tor-mode</code>, <code>zoth-test-fleet</code>/<code>zoth-test-heal</code>, <code>zoth-autobot v3.3.0</code>, and <code>hermes-webchat v2.3.0</code>. Need zero-trace mobility? Boot <strong>ZothOS-Lite v1.3.0</strong> Dual-Boot Sandbox &amp; <strong>ZothNet v1.3.0</strong> Privacy Edition with volatile RAM Ed25519/X25519 <code>.zoth</code> rotation, 3/5-hop Sphinx + chaff toggle, <code>zoth-lite-net</code>, and 56 curated models across 8 providers.
               </Typography>
             </HeroItem>
 
@@ -202,7 +202,7 @@ export default function HomePage() {
                     borderColor: isDark ? '#F7F7F4' : '#0A0D14',
                   }}
                 >
-                  ZothOS-Lite v1.2 Live OS
+                  ZothOS-Lite v1.3.0 Live OS
                 </Button>
                 <Button
                   variant="outlined"
@@ -304,7 +304,7 @@ export default function HomePage() {
               overflowWrap: 'anywhere',
             }}
           >
-            $ git clone https://github.com/1nc0gn30/zoth-os.git &amp;&amp; cd zoth-os &amp;&amp; sudo ./build/build-iso.sh
+            $ curl -fsSL https://zothos.nullai.tech/install.sh | bash -s -- --clone ~/NullAITech/zoth-os
           </Typography>
         </Box>
         <Button
@@ -312,8 +312,8 @@ export default function HomePage() {
           variant="outlined"
           onClick={() =>
             copyCmd(
-              'git clone https://github.com/1nc0gn30/zoth-os.git && cd zoth-os && sudo ./build/build-iso.sh',
-              'ZothOS ISO build command',
+              'curl -fsSL https://zothos.nullai.tech/install.sh | bash -s -- --clone ~/NullAITech/zoth-os',
+              'ZothOS install.sh verification & clone command',
             )
           }
           startIcon={<ContentCopyIcon />}
@@ -327,7 +327,7 @@ export default function HomePage() {
             minHeight: 40,
           }}
         >
-          Copy Build Command
+          Copy install.sh Cmd
         </Button>
       </Paper>
 
@@ -429,14 +429,14 @@ export default function HomePage() {
               }}
             />
             <Typography variant="h4" sx={{ color: textPrimary, mb: 1.5 }}>
-              KDE Plasma 6 Wayland + 83 Sovereign Tools
+              KDE Plasma 6 Wayland + 87 Open-Access Tools
             </Typography>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.2 }}>
               {[
-                '24K Celtic Gold KDE Plasma 6 Wayland Desktop: Zoth-Hermetic 3D glass icons, 60 FPS interactive QML wallpaper (:9989), and zoth-cockpit TUI/GUI.',
-                '83 Preloaded Sovereign Tools: 56 in-browser/WebGPU workstations + 27 CLI/daemon engines backed by 82 public GitHub repositories.',
+                '87 Open-Access Tools Across 45 Workstations: 43 in-browser/WebGPU + 44 CLI/daemon/hybrid engines with 444 prebuilt chroot CLI binaries (non_exec=0).',
+                'Verified Operations Fleet (146 Hygiene/Security Tests, Gitleaks 0 Leaks): zoth-vps v2.6, zoth-disk-guard, zoth-sandbox, zothnet-tor-mode, zoth-test-fleet/zoth-test-heal, zoth-autobot v3.3.0 & hermes-webchat v2.3.0.',
                 'Debian 13 (Trixie) + Kali + Parrot Parity: Surgical APT pinning (900 Debian, 400 Kali/Parrot) delivers offensive security tools with zero dependency breakage.',
-                'ZothOS-Lite v1.2 Companion USB: Tails-style Monotone (#F7F7F4 / #000000) toram Live OS with 56 curated models across 8 providers & ZothNet Sphinx mixnet.',
+                'ZothOS-Lite v1.3.0 Dual-Boot Sandbox & ZothNet v1.3.0 Privacy Edition: Volatile RAM Ed25519/X25519 .zoth identity rotation, 3/5-hop Sphinx + chaff toggle, zoth-lite-net & 56 curated models across 8 providers.',
                 'Whisper-Quiet Self-Healing Hardware: zoth-sentinel + zoth-heal maintain < 55.0°C CPU ceiling at 0 RPM fan noise.',
               ].map((bullet) => (
                 <Box key={bullet} sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.2 }}>
@@ -526,7 +526,7 @@ export default function HomePage() {
           02 / 05 · ARCHITECTURAL FOUNDATION
         </Typography>
         <Typography variant="h2" sx={{ color: textPrimary, mb: 4 }}>
-          Six Pillars of <span className="text-gradient-gold">ZothOS v3.4.0 &amp; ZothOS-Lite v1.2</span>
+          Six Pillars of <span className="text-gradient-gold">ZothOS v3.4.0 &amp; ZothOS-Lite v1.3.0</span>
         </Typography>
 
         <StaggerChildren>
@@ -625,7 +625,7 @@ export default function HomePage() {
                 letterSpacing: '0.08em',
               }}
             >
-              ▓▒░ ZOTHOS-LITE v1.2 • #F7F7F4 / #000000 MONOTONE LIVE OS ░▒▓
+              ▓▒░ ZOTHOS-LITE v1.3.0 • DUAL-BOOT SANDBOX &amp; ZOTHNET PRIVACY EDITION ░▒▓
             </Box>
             <Typography
               sx={{
@@ -636,7 +636,7 @@ export default function HomePage() {
                 overflowWrap: 'anywhere',
               }}
             >
-              TORAM ZERO-TRACE BOOT • 56 MODELS (8 PROVIDERS) • ZOTHNET 3-HOP SPHINX MIXNET
+              VOLATILE RAM .ZOTH ROTATION • 3/5-HOP SPHINX + CHAFF • ZOTH-LITE-NET • 56 MODELS
             </Typography>
           </Box>
           <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
@@ -680,7 +680,7 @@ export default function HomePage() {
                 '&:hover': { bgcolor: '#F7F7F4', color: '#000000' },
               }}
             >
-              ZothNet Sphinx Mixnet ↗
+              ZothNet v1.3.0 Mixnet ↗
             </Button>
           </Box>
         </Box>
@@ -713,7 +713,7 @@ export default function HomePage() {
                 mb: 2.5,
               }}
             >
-              Engineered in crisp Tails-style Monotone (<code>#F7F7F4</code> Alabaster Paper &amp; <code>#000000</code> Obsidian Ink), <strong>ZothOS-Lite v1.2</strong> loads 100% into volatile RAM (<code>toram noswap</code>) so zero forensic artifacts touch host drives. Includes <strong>56 curated AI models across 8 providers</strong>, <strong>ZothNet 3-hop Sphinx mixnet</strong> onion transport, <strong>AZOTH</strong> embodied <code>U+2800</code> Braille voice agent, and optional USB/cloud encrypted persistence (<code>zoth-lite-storage</code>).
+              Engineered in crisp Tails-style Monotone (<code>#F7F7F4</code> Alabaster Paper &amp; <code>#000000</code> Obsidian Ink), <strong>ZothOS-Lite v1.3.0</strong> (Dual-Boot Sandbox &amp; ZothNet Privacy Edition) loads 100% into volatile RAM (<code>toram noswap</code>) with instant volatile Ed25519/X25519 <code>.zoth</code> identity rotation, 3/5-hop Sphinx + adaptive cover-traffic chaff toggle, <code>zoth-lite-net</code>, <strong>56 curated AI models across 8 providers</strong>, and optional USB/cloud encrypted persistence (<code>zoth-lite-storage</code>).
             </Typography>
 
             <Box
@@ -725,9 +725,9 @@ export default function HomePage() {
             >
               {[
                 { code: '56-MODELS', name: '8-Provider Model Router', desc: 'Ollama Local, Hermes/Nous (DeepSeek Flash), DeepSeek, OpenRouter, OpenAI, Anthropic, Gemini & Groq' },
-                { code: 'SPHINX-3H', name: 'ZothNet 3-Hop Mixnet', desc: 'Constant-size Sphinx encrypted cells, decoy cover traffic & zero-cloud P2P relay' },
-                { code: 'TORAM', name: 'Zero-Trace Live USB Boot', desc: 'Universal x86_64 UEFI/BIOS Live ISO (~400 MB) running strictly inside volatile RAM' },
-                { code: 'VAULT-SYNC', name: 'Optional Encrypted Persistence', desc: 'Opt-in LUKS2 / ChaCha20 USB partition or encrypted cloud sync via zoth-lite-storage' },
+                { code: 'SPHINX-3/5H', name: 'ZothNet v1.3.0 + Chaff', desc: '3/5-hop Sphinx 1,280B multi-circuit mixnet, adaptive chaff toggle, SOCKS5 proxy & 15 MCP tools' },
+                { code: 'RAM-.ZOTH', name: 'Volatile Identity Rotation', desc: 'Instant Ed25519/X25519 .zoth key rotation in volatile RAM with zero host disk trace' },
+                { code: 'LITE-NET', name: 'Dual-Boot Sandbox & zoth-lite-net', desc: 'Network supervisor + optional LUKS2 USB/cloud encrypted persistence (zoth-lite-storage)' },
               ].map((item) => (
                 <Box
                   key={item.code}
@@ -769,7 +769,7 @@ export default function HomePage() {
           >
             <Box>
               <Typography sx={{ fontFamily: mono, fontSize: '0.72rem', fontWeight: 800, color: '#D4AF37', mb: 1 }}>
-                ┌─ ZOTHOS-LITE v1.2 + SPHINX MIXNET SHELL ─┐
+                ┌─ ZOTHOS-LITE v1.3.0 + ZOTHNET v1.3.0 SHELL ─┐
               </Typography>
               <Box
                 component="pre"
@@ -788,15 +788,15 @@ export default function HomePage() {
                   overflowWrap: 'anywhere',
                 }}
               >
-{`$ zoth-lite-models --list
-[✓] 56 Curated Models Across 8 Providers Ready
-[★] Active: hermes/deepseek-flash + ollama/qwen2.5-coder
+{`$ zoth-lite-net status --rotate-id
+[✓] Volatile RAM Ed25519/X25519 .zoth Rotated
+[✓] 3/5-Hop Sphinx 1,280B + Adaptive Chaff ACTIVE
 
-$ zothnet status --hops 3 --sphinx
-[✓] 3-Hop Sphinx Circuit Established (0 DNS Leaks)
+$ zoth-lite-models --list
+[★] 56 Curated Models (8 Providers) · DeepSeek Flash Ready
 
-$ zoth-cot status
-[◈] Merkle DAG: N00 -> N01 -> N02 (SHA-256 Verified)`}
+$ zothnet --socks5 127.0.0.1:9050 --mcp
+[◈] SOCKS5 Onion Proxy + 15 MCP Tools Online`}
               </Box>
             </Box>
             <Box
@@ -848,7 +848,7 @@ $ zoth-cot status
           Connected Across the <span className="text-gradient-gold">NullAI Sovereign Mesh</span>
         </Typography>
         <Typography sx={{ color: textSecondary, maxWidth: '70ch', mb: 4, lineHeight: 1.65 }}>
-          ZothOS v3.4.0 and ZothOS-Lite v1.2 interoperate natively with every NullAI research platform, browser workstation, mixnet relay, and field kit.
+          ZothOS v3.4.0 and ZothOS-Lite v1.3.0 interoperate natively with every NullAI research platform, browser workstation, ZothNet v1.3.0 mixnet relay, and field kit.
         </Typography>
 
         <Box
@@ -1016,7 +1016,7 @@ $ zoth-cot status
             <TableHead sx={{ bgcolor: isDark ? 'rgba(212, 175, 55, 0.08)' : '#FEF9E7' }}>
               <TableRow>
                 <TableCell sx={{ fontFamily: mono, fontWeight: 800, color: textPrimary }}>Capability</TableCell>
-                <TableCell sx={{ fontFamily: mono, fontWeight: 900, color: gold }}>ZothOS v3.4.0 + Lite v1.2</TableCell>
+                <TableCell sx={{ fontFamily: mono, fontWeight: 900, color: gold }}>ZothOS v3.4.0 + Lite v1.3.0</TableCell>
                 <TableCell sx={{ fontFamily: mono, fontWeight: 700, color: textSecondary }}>Kali Linux</TableCell>
                 <TableCell sx={{ fontFamily: mono, fontWeight: 700, color: textSecondary }}>Parrot OS</TableCell>
                 <TableCell sx={{ fontFamily: mono, fontWeight: 700, color: textSecondary }}>Ubuntu LTS</TableCell>
@@ -1044,11 +1044,11 @@ $ zoth-cot status
 
       {/* Sovereign Ecosystem Funnel */}
       <SovereignFunnel
-        title="Deploy ZothOS v3.4.0, ZothOS-Lite v1.2 & Sovereign Studio"
-        subtitle="100% Free & Open-Access: Flash ZothOS v3.4.0 to NVMe/KVM, boot ZothOS-Lite v1.2 in RAM off any USB stick, or run all 83 sovereign tools inside Zoth Studio v2."
-        toolTitle="Option 1: ZothOS-Lite v1.2 Live USB"
-        toolTag="TORAM • 56 MODELS"
-        toolDescription="Amnesic Monotone (#F7F7F4 / #000000) Live USB/ISO OS with toram zero-trace boot, 56 curated models across 8 providers, and ZothNet 3-hop Sphinx mixnet."
+        title="Deploy ZothOS v3.4.0, ZothOS-Lite v1.3.0 & Sovereign Studio"
+        subtitle="100% Free & Open-Access: Flash ZothOS v3.4.0 (zothos-3.4-amd64.iso) to NVMe/KVM, boot ZothOS-Lite v1.3.0 in RAM off any USB stick, or run all 87 open-access tools across 45 workstations in Zoth Studio v2."
+        toolTitle="Option 1: ZothOS-Lite v1.3.0 Live USB"
+        toolTag="DUAL-BOOT • 56 MODELS"
+        toolDescription="Dual-Boot Sandbox & ZothNet v1.3.0 Privacy Edition: volatile RAM Ed25519/X25519 .zoth identity rotation, 3/5-hop Sphinx + chaff toggle, zoth-lite-net & 56 curated models across 8 providers."
         toolRepo="https://github.com/1nc0gn30/zothos-lite"
         toolCommand="git clone https://github.com/1nc0gn30/zothos-lite.git && cd zothos-lite"
         studioRepo="https://github.com/1nc0gn30/zoth-studio-v2"

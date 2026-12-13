@@ -2,7 +2,7 @@
   "mcpVersion": "2025-03-26",
   "name": "zothos-nullai-ecosystem",
   "version": "3.4.0",
-  "description": "Official Model Context Protocol (MCP) & Web API discovery manifest for ZothOS v3.4.0 & ZothOS-Lite v1.2 (zothos.nullai.tech), Zoth Studio v2 (zoth.nullai.tech), and NullAI Platform (nullai.tech).",
+  "description": "Official Model Context Protocol (MCP) & Web API discovery manifest for ZothOS v3.4.0 & ZothOS-Lite v1.3.0 (zothos.nullai.tech), ZothNet v1.3.0 (15 MCP tools, zothnet.nullai.tech), Zoth Studio v2 (zoth.nullai.tech), and NullAI Platform (nullai.tech).",
   "homepage": "https://zothos.nullai.tech",
   "author": {
     "name": "Neal Frazier Tech (@1nc0gn30)",
@@ -16,7 +16,7 @@
     },
     {
       "uri": "https://zothos.nullai.tech/api/tools.json",
-      "name": "83 Preloaded Sovereign Tools Catalog (56 Web/WebGPU + 27 CLI)",
+      "name": "87 Open-Access Tools Catalog (43 In-Browser/WebGPU + 44 CLI/Daemon/Hybrid · 45 Workstations)",
       "mimeType": "application/json"
     },
     {
@@ -28,6 +28,11 @@
       "uri": "https://zothos.nullai.tech/api/graph.json",
       "name": "Schema.org JSON-LD Entity Graph",
       "mimeType": "application/json"
+    },
+    {
+      "uri": "https://zothos.nullai.tech/install.sh",
+      "name": "ZothOS v3.4.0 ISO Verifier & Chroot Audit Helper",
+      "mimeType": "text/plain"
     },
     {
       "uri": "https://zothos.nullai.tech/llms.txt",

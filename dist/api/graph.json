@@ -18,7 +18,7 @@
       "@type": "WebSite",
       "@id": "https://zothos.nullai.tech/#website",
       "url": "https://zothos.nullai.tech",
-      "name": "ZothOS",
+      "name": "ZothOS v3.4.0 & ZothOS-Lite v1.3.0",
       "publisher": {
         "@id": "https://nullai.tech/#org"
       }
@@ -37,14 +37,15 @@
       "publisher": {
         "@id": "https://nullai.tech/#org"
       },
-      "description": "Local-first AI studio: 83 Studio Tools (56 in-browser/WebGPU + 27 CLI/daemon, 82 public GitHub repos), 43 workstations."
+      "description": "Local-first AI studio: 87 open-access tools (43 in-browser/WebGPU + 44 CLI/daemon/hybrid) across 45 workstations."
     },
     {
       "@type": "SoftwareApplication",
-      "name": "ZothOS",
+      "name": "ZothOS v3.4.0",
       "url": "https://zothos.nullai.tech",
       "applicationCategory": "OperatingSystem",
       "operatingSystem": "Linux",
+      "softwareVersion": "3.4.0",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -53,7 +54,7 @@
       "publisher": {
         "@id": "https://nullai.tech/#org"
       },
-      "description": "Debian-based Linux distribution shipping the Zoth tools and 23 loopback daemons."
+      "description": "Debian 13 (Trixie) + KDE Plasma 6 Wayland distribution (zothos-3.4-amd64.iso) shipping 87 open-access tools, 444 prebuilt chroot CLI binaries (non_exec=0), 146 automated hygiene/security tests (Gitleaks 0 leaks), zoth-vps v2.6, zoth-disk-guard, zoth-sandbox, zothnet-tor-mode, zoth-test-fleet/zoth-test-heal, zoth-autobot v3.3.0, hermes-webchat v2.3.0, plus ZothOS-Lite v1.3.0 and ZothNet v1.3.0."
     },
     {
       "@type": "FAQPage",
@@ -64,7 +65,7 @@
           "name": "What is NullAI?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "NullAI is an independent software lab that builds Zoth Studio, ZothOS Linux and related local-first AI tools. It is built in public by 1nc0gn30."
+            "text": "NullAI is an independent software lab that builds Zoth Studio, ZothOS Linux, ZothOS-Lite, and ZothNet local-first AI tools. It is built in public by 1nc0gn30."
           }
         },
         {
@@ -72,15 +73,15 @@
           "name": "What is Zoth Studio?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Zoth Studio (https://zoth.nullai.tech) is a local-first AI studio with 83 Studio Tools (56 in-browser/WebGPU + 27 CLI/daemon, 82 public GitHub repos). It also groups tools into 43 workstations."
+            "text": "Zoth Studio (https://zoth.nullai.tech) is a local-first AI studio with 87 open-access tools (43 in-browser/WebGPU + 44 CLI/daemon/hybrid) across 45 workstations."
           }
         },
         {
           "@type": "Question",
-          "name": "What is ZothOS?",
+          "name": "What is ZothOS v3.4.0?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ZothOS (https://zothos.nullai.tech) is a Debian-based Linux distribution from NullAI that ships the Zoth tools and 23 loopback daemons that listen only on localhost."
+            "text": "ZothOS v3.4.0 (zothos-3.4-amd64.iso, https://zothos.nullai.tech) ships 87 open-access tools, 444 prebuilt chroot CLI binaries (non_exec=0), 146 automated hygiene/security tests (Gitleaks 0 leaks), loopback daemons, and companion ZothOS-Lite v1.3.0 & ZothNet v1.3.0."
           }
         },
         {
@@ -88,15 +89,7 @@
           "name": "Is it free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Zoth Studio, ZothOS and the tools are free. Tips are optional."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Where is the source code?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Source lives on GitHub under https://github.com/NullAITech and https://github.com/1nc0gn30. 82 of the 83 Studio Tools have public GitHub repositories."
+            "text": "Yes. Zoth Studio, ZothOS v3.4.0, ZothOS-Lite v1.3.0, ZothNet v1.3.0, and all 87 open-access tools are free. Tips are optional."
           }
         },
         {
@@ -104,15 +97,7 @@
           "name": "Does NullAI send my data anywhere?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The tools are designed to run locally. The 23 daemons bind to loopback (127.0.0.1) only."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I contact NullAI?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Email contact@nullai.tech or reach @1nc0gn30 on X (https://x.com/1nc0gn30)."
+            "text": "No. The tools run locally, daemons bind to loopback (127.0.0.1) only, and ZothNet v1.3.0 provides multi-circuit Sphinx 1,280B mixnet routing + SOCKS5 onion proxy."
           }
         }
       ]

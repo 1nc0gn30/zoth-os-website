@@ -6,14 +6,14 @@ const OG_IMAGE = 'https://zothos.nullai.tech/brand/zothos-x-launch-banner.jpg';
 
 const ROUTE_META = {
   '/': {
-    title: 'ZothOS Linux v3.4.0 & ZothOS-Lite v1.2 — Sovereign AI Workstation & Amnesic Live OS',
-    desc: 'ZothOS v3.4.0 (Debian 13 Trixie + KDE Plasma 6 Wayland Sovereign AI Workstation, 23+ system daemons, 83 preloaded sovereign tools — 56 Web/WebGPU + 27 CLI across 82 public GitHub repos, Sovereign Agent Bridge :8102, STDP Neuro-Memory :8094, Vaēlor L1 :8140, Hermes-Zoth) & ZothOS-Lite v1.2 (Amnesic Monotone toram Live USB OS with 56 models & ZothNet Sphinx mixnet).',
-    keywords: 'ZothOS v3.4.0, ZothOS-Lite v1.2, Debian 13 Trixie AI OS, KDE Plasma 6 Wayland, Sovereign Agent Bridge 8102, STDP Neuro-Memory 8094, Vaelor L1 8140, Hermes-Zoth, ZothNet Sphinx Mixnet',
+    title: 'ZothOS Linux v3.4.0 & ZothOS-Lite v1.3.0 — Sovereign AI Workstation & Dual-Boot Privacy Live OS',
+    desc: 'ZothOS v3.4.0 (zothos-3.4-amd64.iso — Debian 13 Trixie + KDE Plasma 6 Wayland, 87 open-access tools: 43 in-browser/WebGPU + 44 CLI/daemon/hybrid across 45 workstations, 444 prebuilt chroot CLI binaries non_exec=0, 146 automated hygiene/security tests, zoth-vps v2.6, zoth-disk-guard, zoth-sandbox, zothnet-tor-mode, zoth-test-fleet/zoth-test-heal, zoth-autobot v3.3.0, hermes-webchat v2.3.0) & ZothOS-Lite v1.3.0 Dual-Boot Sandbox & ZothNet v1.3.0 Privacy Edition.',
+    keywords: 'ZothOS v3.4.0, zothos-3.4-amd64.iso, ZothOS-Lite v1.3.0, ZothNet v1.3.0, 87 open-access tools, 444 chroot CLI binaries, zoth-sandbox, zoth-autobot v3.3.0, hermes-webchat v2.3.0',
     schemaType: 'SoftwareApplication',
     breadcrumb: 'Overview',
   },
   '/desktop': {
-    title: 'Interactive Desktop Lab & Reality Pill Switcher — ZothOS v3.4.0 & ZothOS-Lite v1.2',
+    title: 'Interactive Desktop Lab & Reality Pill Switcher — ZothOS v3.4.0 & ZothOS-Lite v1.3.0',
     desc: 'Experience the ZothOS KDE Plasma 6 Wayland desktop in your browser. Switch between Gold Master, Ghostmode & Sphinx Mixnet, Matrix Phosphor, and Covert guises with live zoth-sh terminal execution.',
     keywords: 'ZothOS desktop simulator, KDE Plasma 6 Wayland, zoth-mode, Reality Pill switcher, zoth-cursor-daemon',
     schemaType: 'TechArticle',
@@ -41,15 +41,15 @@ const ROUTE_META = {
     breadcrumb: 'MCP & AX Hub',
   },
   '/download': {
-    title: 'Download ZothOS v3.4.0 & ZothOS-Lite v1.2 ISO — Interactive Hardware Boot Advisor',
-    desc: 'Compare ZothOS v3.4.0 Full KDE Plasma 6 Workstation vs ZothOS-Lite v1.2 Amnesic toram Live USB, generate verified dd flash commands, or synthesize a custom Debian 13 live-build ISO.',
-    keywords: 'Download ZothOS ISO, ZothOS-Lite v1.2 Live USB, toram ISO, Debian 13 live-build script, Sigstore Cosign verification',
+    title: 'Download ZothOS v3.4.0 & ZothOS-Lite v1.3.0 ISO — Interactive Hardware Boot Advisor',
+    desc: 'Compare ZothOS v3.4.0 (zothos-3.4-amd64.iso) Full KDE Plasma 6 Workstation vs ZothOS-Lite v1.3.0 Dual-Boot Sandbox & ZothNet Privacy Edition, verify via install.sh, or synthesize a custom Debian 13 live-build ISO.',
+    keywords: 'Download ZothOS ISO, zothos-3.4-amd64.iso, ZothOS-Lite v1.3.0 Live USB, toram ISO, Debian 13 live-build script, Sigstore Cosign verification',
     schemaType: 'HowTo',
     breadcrumb: 'Download & ISO Builder',
   },
   '/docs': {
     title: 'System Codex — Kernel, Agent Bridge :8102, STDP :8094, Vaēlor L1 :8140 & APT Specs | ZothOS v3.4.0',
-    desc: 'Complete engineering codex for ZothOS v3.4.0 & ZothOS-Lite v1.2: surgical tri-repo APT pinning, KDE Plasma 6 Wayland SHM cursor pipeline, Argon2id vault math, and <55°C thermal governance.',
+    desc: 'Complete engineering codex for ZothOS v3.4.0 & ZothOS-Lite v1.3.0: surgical tri-repo APT pinning, 444 prebuilt chroot binaries, 146 security tests, KDE Plasma 6 Wayland SHM cursor pipeline, Argon2id vault math, and <55°C thermal governance.',
     keywords: 'ZothOS documentation, System Codex, Debian Kali Parrot APT pinning, KWin Wayland cursor daemon, Argon2id mlockall',
     schemaType: 'TechArticle',
     breadcrumb: 'System Codex',
@@ -66,7 +66,7 @@ function buildRouteJsonLd(pathname, meta) {
         {
           '@type': 'ListItem',
           position: 1,
-          name: 'ZothOS Linux v3.4.0 & ZothOS-Lite v1.2',
+          name: 'ZothOS Linux v3.4.0 & ZothOS-Lite v1.3.0',
           item: SITE_URL,
         },
         ...(pathname !== '/'
@@ -90,7 +90,7 @@ function buildRouteJsonLd(pathname, meta) {
       url: canonicalUrl,
       inLanguage: 'en-US',
       datePublished: '2026-10-15',
-      dateModified: '2026-11-18',
+      dateModified: '2026-12-13',
       author: {
         '@type': 'Person',
         name: 'Neal Frazier',
@@ -109,19 +109,19 @@ function buildRouteJsonLd(pathname, meta) {
                 '@type': 'HowToStep',
                 position: 1,
                 name: 'Verify SHA-256 & Sigstore Cosign Signature',
-                text: 'Run sha256sum -c zothos-3.4.0-amd64.iso.sha256 and cosign verify-blob to cryptographically authenticate the image.',
+                text: 'Run install.sh --verify-iso zothos-3.4-amd64.iso or sha256sum -c zothos-3.4-amd64.iso.sha256 and cosign verify-blob to cryptographically authenticate the image.',
               },
               {
                 '@type': 'HowToStep',
                 position: 2,
-                name: 'Flash Hybrid UEFI ISO or ZothOS-Lite toram USB',
-                text: 'Write zothos-3.4.0-amd64.iso or zothos-lite-1.2-amd64.iso to USB media via dd bs=4M status=progress conv=fsync.',
+                name: 'Flash Hybrid UEFI ISO or ZothOS-Lite v1.3.0 toram USB',
+                text: 'Write zothos-3.4-amd64.iso or zothos-lite-1.3.0-amd64.iso to USB media via dd bs=4M status=progress conv=fsync.',
               },
               {
                 '@type': 'HowToStep',
                 position: 3,
-                name: 'Boot KDE Plasma 6 Wayland or Amnesic Monotone Live Session',
-                text: 'Boot into ZothOS v3.4.0 (23+ loopback daemons, 83 preloaded sovereign tools) or ZothOS-Lite v1.2 (toram RAM-only, 56 models).',
+                name: 'Boot KDE Plasma 6 Wayland or Dual-Boot Privacy Live Session',
+                text: 'Boot into ZothOS v3.4.0 (87 open-access tools, 444 prebuilt chroot CLI binaries, 146 security tests) or ZothOS-Lite v1.3.0 (volatile RAM .zoth rotation, 3/5-hop Sphinx + chaff, 56 models).',
               },
             ],
           }
